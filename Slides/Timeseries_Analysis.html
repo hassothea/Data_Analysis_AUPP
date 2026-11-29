@@ -240,17 +240,17 @@
 <h2>Non- vs timeseries data (<a href="https://pypi.org/project/gapminder/" target="_blank">Gapminder</a>)</h2>
 <div class="columns">
 <div class="column" style="width:50%;">
-<h4 id="non-timeseries-data-2002">Non-timeseries data (2002)</h4>
-<div style="font-size: 52%">
-<div id="1f8ad33e" class="cell" data-execution_count="3">
+<h4 id="non-timeseries-data-2002">Non-timeseries data (<span class="light-blue">2002</span>)</h4>
+<div style="font-size: 55%">
+<div id="6851b3e8" class="cell" data-execution_count="3">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href=""></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb1-2"><a href=""></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb1-3"><a href=""></a><span class="im">from</span> gapminder <span class="im">import</span> gapminder</span>
-<span id="cb1-4"><a href=""></a>gapminder.query(<span class="st">"year == 2002"</span>).drop(columns<span class="op">=</span>[<span class="st">"year"</span>, <span class="st">"continent"</span>]).head(<span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-4"><a href=""></a>gapminder.query(<span class="st">"year == 2002"</span>)[[<span class="st">"country"</span>, <span class="st">"lifeExp"</span>, <span class="st">"gdpPercap"</span>, <span class="st">'pop'</span>]].head(<span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
-<div class="cell-output cell-output-display" data-execution_count="64">
+<div class="cell-output cell-output-display" data-execution_count="331">
 <div>
 <style scoped="">
     .dataframe tbody tr th:only-of-type {
@@ -272,9 +272,8 @@
 <th data-quarto-table-cell-role="th"></th>
 <th data-quarto-table-cell-role="th">country</th>
 <th data-quarto-table-cell-role="th">lifeExp</th>
-<th data-quarto-table-cell-role="th">pop</th>
 <th data-quarto-table-cell-role="th">gdpPercap</th>
-<th data-quarto-table-cell-role="th">GDP_Category</th>
+<th data-quarto-table-cell-role="th">pop</th>
 </tr>
 </thead>
 <tbody>
@@ -282,25 +281,22 @@
 <th data-quarto-table-cell-role="th">10</th>
 <td>Afghanistan</td>
 <td>42.129</td>
-<td>25268405</td>
 <td>726.734055</td>
-<td>Developing</td>
+<td>25268405</td>
 </tr>
 <tr class="even">
 <th data-quarto-table-cell-role="th">22</th>
 <td>Albania</td>
 <td>75.651</td>
-<td>3508512</td>
 <td>4604.211737</td>
-<td>Emerging</td>
+<td>3508512</td>
 </tr>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">34</th>
 <td>Algeria</td>
 <td>70.994</td>
-<td>31287142</td>
 <td>5288.040382</td>
-<td>Emerging</td>
+<td>31287142</td>
 </tr>
 </tbody>
 </table>
@@ -309,27 +305,28 @@
 </div>
 </div>
 <hr>
-<div style="font-size:125%">
+<div style="font-size:140%">
 <ul>
 <li class="fragment">We are interested in:
 <ul>
 <li class="fragment">Distribution of individual columns (barplot, boxplot, histogram…)</li>
 <li class="fragment">Relationship between columns (scatterplot, grouped barplots, color, shape, size…)</li>
-<li class="fragment">Statistical values: means, min, max…</li>
+<li class="fragment">Mean, std, correlations…</li>
 </ul></li>
-<li class="fragment"><span class="light-red"><strong>Not interested</strong></span> in trend or evolution in time.</li>
+<li class="fragment"><span class="light-red"><strong>Not interested</strong></span> in trend or evolution.</li>
 </ul>
 </div>
 </div>
-</div><div class="column fragment" style="width:50%;">
-<h4 id="timeseries-data-cambodia">Timeseries data (Cambodia)</h4>
-<div class="fragment" style="font-size: 52%">
-<div id="e356b151" class="cell" data-execution_count="4">
+</div><div class="column" style="width:50%;">
+<div class="fragment">
+<h4 id="timeseries-data-cambodia">Timeseries data (<span class="light-blue">Cambodia</span>)</h4>
+<div class="fragment" style="font-size: 55%">
+<div id="ba226df5" class="cell" data-execution_count="4">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href=""></a>gapminder.query(<span class="st">"country == 'Cambodia'"</span>).drop(columns<span class="op">=</span>[<span class="st">"continent"</span>, <span class="st">"country"</span>]).head(<span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href=""></a>gapminder.query(<span class="st">"country == 'Cambodia'"</span>)[[<span class="st">"year"</span>, <span class="st">"lifeExp"</span>, <span class="st">"gdpPercap"</span>, <span class="st">'pop'</span>]].head(<span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
-<div class="cell-output cell-output-display" data-execution_count="65">
+<div class="cell-output cell-output-display" data-execution_count="332">
 <div>
 <style scoped="">
     .dataframe tbody tr th:only-of-type {
@@ -351,9 +348,8 @@
 <th data-quarto-table-cell-role="th"></th>
 <th data-quarto-table-cell-role="th">year</th>
 <th data-quarto-table-cell-role="th">lifeExp</th>
-<th data-quarto-table-cell-role="th">pop</th>
 <th data-quarto-table-cell-role="th">gdpPercap</th>
-<th data-quarto-table-cell-role="th">GDP_Category</th>
+<th data-quarto-table-cell-role="th">pop</th>
 </tr>
 </thead>
 <tbody>
@@ -361,25 +357,22 @@
 <th data-quarto-table-cell-role="th">216</th>
 <td>1952</td>
 <td>39.417</td>
-<td>4693836</td>
 <td>368.469286</td>
-<td>Developing</td>
+<td>4693836</td>
 </tr>
 <tr class="even">
 <th data-quarto-table-cell-role="th">217</th>
 <td>1957</td>
 <td>41.366</td>
-<td>5322536</td>
 <td>434.038336</td>
-<td>Developing</td>
+<td>5322536</td>
 </tr>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">218</th>
 <td>1962</td>
 <td>43.415</td>
-<td>6083619</td>
 <td>496.913648</td>
-<td>Developing</td>
+<td>6083619</td>
 </tr>
 </tbody>
 </table>
@@ -388,13 +381,16 @@
 </div>
 </div>
 <hr>
-<div style="font-size:125%">
+<div style="font-size:140%">
 <ul>
-<li class="fragment"><em>Individual column</em> and the <em>relationship between columns</em> are still important.</li>
-<li class="fragment"><span class="blue"><strong>Main interest:</strong></span> how those columns and their relationship evolve over time?</li>
-<li class="fragment">Previous graphs and statistical values can still be used, but should be interpreted differently!</li>
-<li class="fragment">More tools (graphs, values…) are required to understand their tendency as time evolves.</li>
+<li class="fragment"><span class="blue"><strong>Main interest:</strong></span>
+<ul>
+<li class="fragment">How the variables and their relationship evolve over time?</li>
+<li class="fragment">For each variable, how informative its <em>previous values (lags)</em> influence the <em>current value</em>.</li>
+</ul></li>
+<li class="fragment"><span class="blue"><strong>More tools</strong></span> (graphs, values…) are required to study their tendency and the influence of the lags on the current value.</li>
 </ul>
+</div>
 </div>
 </div>
 </div></div>
@@ -404,13 +400,13 @@
 <div class="columns">
 <div class="column" style="width:50%;">
 <h4 id="non-timeseries-data-2002-1">Non-timeseries data (2002)</h4>
-<div style="font-size: 52%">
-<div id="a4443654" class="cell" data-execution_count="5">
+<div style="font-size: 55%">
+<div id="0733ad79" class="cell" data-execution_count="5">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href=""></a>gapminder.query(<span class="st">"year == 2002"</span>).drop(columns<span class="op">=</span>[<span class="st">"year"</span>, <span class="st">"continent"</span>]).head(<span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href=""></a>gapminder.query(<span class="st">"year == 2002"</span>)[[<span class="st">"country"</span>, <span class="st">"lifeExp"</span>, <span class="st">"gdpPercap"</span>, <span class="st">'pop'</span>]].head(<span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
-<div class="cell-output cell-output-display" data-execution_count="66">
+<div class="cell-output cell-output-display" data-execution_count="333">
 <div>
 <style scoped="">
     .dataframe tbody tr th:only-of-type {
@@ -432,9 +428,8 @@
 <th data-quarto-table-cell-role="th"></th>
 <th data-quarto-table-cell-role="th">country</th>
 <th data-quarto-table-cell-role="th">lifeExp</th>
-<th data-quarto-table-cell-role="th">pop</th>
 <th data-quarto-table-cell-role="th">gdpPercap</th>
-<th data-quarto-table-cell-role="th">GDP_Category</th>
+<th data-quarto-table-cell-role="th">pop</th>
 </tr>
 </thead>
 <tbody>
@@ -442,25 +437,22 @@
 <th data-quarto-table-cell-role="th">10</th>
 <td>Afghanistan</td>
 <td>42.129</td>
-<td>25268405</td>
 <td>726.734055</td>
-<td>Developing</td>
+<td>25268405</td>
 </tr>
 <tr class="even">
 <th data-quarto-table-cell-role="th">22</th>
 <td>Albania</td>
 <td>75.651</td>
-<td>3508512</td>
 <td>4604.211737</td>
-<td>Emerging</td>
+<td>3508512</td>
 </tr>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">34</th>
 <td>Algeria</td>
 <td>70.994</td>
-<td>31287142</td>
 <td>5288.040382</td>
-<td>Emerging</td>
+<td>31287142</td>
 </tr>
 </tbody>
 </table>
@@ -473,7 +465,8 @@
 <ul>
 <li>How would you interpret this histogram?</li>
 </ul>
-<div id="605d906d" class="cell" data-execution_count="6">
+<div class="up3">
+<div id="d5c2c182" class="cell" data-execution_count="6">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
@@ -482,17 +475,23 @@
 </div>
 </div>
 </div>
+<div class="up3">
+<ul>
+<li>In 2002, life expectancies ranged from around 40 years old to around 80 years old. Many countries had life expectancy well above 70 years old, while the countries are nearly uniformly distributed from 40 to late 60 y.o.</li>
+</ul>
+</div>
+</div>
 </div>
 </div>
 </div><div class="column" style="width:50%;">
 <h4 id="timeseries-data-cambodia-1">Timeseries data (Cambodia)</h4>
-<div style="font-size: 52%">
-<div id="0cbeaff8" class="cell" data-execution_count="7">
+<div style="font-size: 55%">
+<div id="fed86197" class="cell" data-execution_count="7">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href=""></a>gapminder.query(<span class="st">"country == 'Cambodia'"</span>).drop(columns<span class="op">=</span>[<span class="st">"continent"</span>, <span class="st">"country"</span>]).head(<span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href=""></a>gapminder.query(<span class="st">"country == 'Cambodia'"</span>)[[<span class="st">"year"</span>, <span class="st">"lifeExp"</span>, <span class="st">"gdpPercap"</span>, <span class="st">'pop'</span>]].head(<span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
-<div class="cell-output cell-output-display" data-execution_count="68">
+<div class="cell-output cell-output-display" data-execution_count="335">
 <div>
 <style scoped="">
     .dataframe tbody tr th:only-of-type {
@@ -514,9 +513,8 @@
 <th data-quarto-table-cell-role="th"></th>
 <th data-quarto-table-cell-role="th">year</th>
 <th data-quarto-table-cell-role="th">lifeExp</th>
-<th data-quarto-table-cell-role="th">pop</th>
 <th data-quarto-table-cell-role="th">gdpPercap</th>
-<th data-quarto-table-cell-role="th">GDP_Category</th>
+<th data-quarto-table-cell-role="th">pop</th>
 </tr>
 </thead>
 <tbody>
@@ -524,25 +522,22 @@
 <th data-quarto-table-cell-role="th">216</th>
 <td>1952</td>
 <td>39.417</td>
-<td>4693836</td>
 <td>368.469286</td>
-<td>Developing</td>
+<td>4693836</td>
 </tr>
 <tr class="even">
 <th data-quarto-table-cell-role="th">217</th>
 <td>1957</td>
 <td>41.366</td>
-<td>5322536</td>
 <td>434.038336</td>
-<td>Developing</td>
+<td>5322536</td>
 </tr>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">218</th>
 <td>1962</td>
 <td>43.415</td>
-<td>6083619</td>
 <td>496.913648</td>
-<td>Developing</td>
+<td>6083619</td>
 </tr>
 </tbody>
 </table>
@@ -555,13 +550,20 @@
 <ul>
 <li>How about this?</li>
 </ul>
-<div id="250b4ce4" class="cell" data-execution_count="8">
+<div class="up3">
+<div id="b647151a" class="cell" data-execution_count="8">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
 <p><img data-src="Timeseries_Analysis_files/figure-revealjs/cell-9-output-1.png" width="444" height="197"></p>
 </figure>
 </div>
+</div>
+</div>
+<div class="up3">
+<ul>
+<li>Since the data are recorded over time, this graph shows that around 55 years old is the most common Cambodian life expectancy. But it doesn’t tell if we get healthier or not.</li>
+</ul>
 </div>
 </div>
 </div>
@@ -589,7 +591,7 @@
 </ul></li>
 </ul>
 </div><div class="column fragment" style="width:50%;">
-<div id="2690b049" class="cell" data-execution_count="10">
+<div id="0e6396d3" class="cell" data-execution_count="10">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
@@ -624,7 +626,7 @@
 <ul>
 <li><span class="blue"><strong>Quantitative</strong></span>: lineplot.</li>
 </ul>
-<div id="3a4ddbc6" class="cell" data-execution_count="11">
+<div id="e3feee03" class="cell" data-execution_count="11">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href=""></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
@@ -661,7 +663,7 @@
 <ul>
 <li><span class="light-blue"><strong>Qualitative</strong></span>: evolutional barplot.</li>
 </ul>
-<div id="85ae91ca" class="cell" data-execution_count="12">
+<div id="df5e733e" class="cell" data-execution_count="12">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href=""></a><span class="im">import</span> plotly.express <span class="im">as</span> px</span>
@@ -687,9 +689,9 @@
 </details>
 <div class="cell-output cell-output-display">
 <div>            <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/MathJax.js?config=TeX-AMS-MML_SVG"></script><script type="text/javascript">if (window.MathJax && window.MathJax.Hub && window.MathJax.Hub.Config) {window.MathJax.Hub.Config({SVG: {font: "STIX-Web"}});}</script>                <script type="text/javascript">window.PlotlyConfig = {MathJaxConfig: 'local'};</script>
-        <script charset="utf-8" src="https://cdn.plot.ly/plotly-3.1.1.min.js" integrity="sha256-HUEFyfiTnZJxCxur99FjbKYTvKSzwDaD3/x5TqHpFu4=" crossorigin="anonymous"></script>                <div id="168e8bef-ee4c-4fcf-a26c-8feba055b906" class="plotly-graph-div" style="height:410px; width:500px;"></div>            <script type="text/javascript">                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("168e8bef-ee4c-4fcf-a26c-8feba055b906")) {                    Plotly.newPlot(                        "168e8bef-ee4c-4fcf-a26c-8feba055b906",                        [{"hovertemplate":"GDP_Category=Developing\u003cbr\u003eYear=%{x}\u003cbr\u003eNumber of Countries=%{y}\u003cextra\u003e\u003c\u002fextra\u003e","legendgroup":"Developing","marker":{"color":"#636efa","pattern":{"shape":""}},"name":"Developing","orientation":"v","showlegend":true,"textposition":"auto","x":{"dtype":"i2","bdata":"oAelB6oHrwe0B7kHvgfDB8gHzQfSB9cH"},"xaxis":"x","y":{"dtype":"i1","bdata":"EA4ODg4NDAsJCQkK"},"yaxis":"y","type":"bar"},{"hovertemplate":"GDP_Category=Emerging\u003cbr\u003eYear=%{x}\u003cbr\u003eNumber of Countries=%{y}\u003cextra\u003e\u003c\u002fextra\u003e","legendgroup":"Emerging","marker":{"color":"#EF553B","pattern":{"shape":""}},"name":"Emerging","orientation":"v","showlegend":true,"textposition":"auto","x":{"dtype":"i2","bdata":"oAelB6oHrwe0B7kHvgfDB8gHzQfSB9cH"},"xaxis":"x","y":{"dtype":"i1","bdata":"CgwLCggJDAsODAsL"},"yaxis":"y","type":"bar"},{"hovertemplate":"GDP_Category=Developed\u003cbr\u003eYear=%{x}\u003cbr\u003eNumber of Countries=%{y}\u003cextra\u003e\u003c\u002fextra\u003e","legendgroup":"Developed","marker":{"color":"#00cc96","pattern":{"shape":""}},"name":"Developed","orientation":"v","showlegend":true,"textposition":"auto","x":{"dtype":"i2","bdata":"oAelB6oHrwe0B7kHvgfDB8gHzQfSB9cH"},"xaxis":"x","y":{"dtype":"i1","bdata":"BwcICQsLCQsKDA0M"},"yaxis":"y","type":"bar"}],                        {"template":{"data":{"histogram2dcontour":[{"type":"histogram2dcontour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"choropleth":[{"type":"choropleth","colorbar":{"outlinewidth":0,"ticks":""}}],"histogram2d":[{"type":"histogram2d","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"heatmap":[{"type":"heatmap","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"contourcarpet":[{"type":"contourcarpet","colorbar":{"outlinewidth":0,"ticks":""}}],"contour":[{"type":"contour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"surface":[{"type":"surface","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"mesh3d":[{"type":"mesh3d","colorbar":{"outlinewidth":0,"ticks":""}}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"parcoords":[{"type":"parcoords","line":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolargl":[{"type":"scatterpolargl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"scattergeo":[{"type":"scattergeo","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolar":[{"type":"scatterpolar","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"scattergl":[{"type":"scattergl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatter3d":[{"type":"scatter3d","line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattermap":[{"type":"scattermap","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattermapbox":[{"type":"scattermapbox","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterternary":[{"type":"scatterternary","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattercarpet":[{"type":"scattercarpet","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"type":"carpet"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}],"barpolar":[{"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"pie":[{"automargin":true,"type":"pie"}]},"layout":{"autotypenumbers":"strict","colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"hovermode":"closest","hoverlabel":{"align":"left"},"paper_bgcolor":"white","plot_bgcolor":"#E5ECF6","polar":{"bgcolor":"#E5ECF6","angularaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"radialaxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"ternary":{"bgcolor":"#E5ECF6","aaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"baxis":{"gridcolor":"white","linecolor":"white","ticks":""},"caxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]]},"xaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"yaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"scene":{"xaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"yaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"zaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"geo":{"bgcolor":"white","landcolor":"#E5ECF6","subunitcolor":"white","showland":true,"showlakes":true,"lakecolor":"white"},"title":{"x":0.05},"mapbox":{"style":"light"},"margin":{"b":0,"l":0,"r":0,"t":30}}},"xaxis":{"anchor":"y","domain":[0.0,1.0],"title":{"text":"Year"}},"yaxis":{"anchor":"x","domain":[0.0,1.0],"title":{"text":"Number of Countries"}},"legend":{"title":{"text":"GDP_Category"},"tracegroupgap":0},"title":{"text":"Evolution of Asian Countries' GDP from 1952 to 2007"},"barmode":"stack","height":410,"width":500},                        {"responsive": true}                    ).then(function(){
+        <script charset="utf-8" src="https://cdn.plot.ly/plotly-3.1.1.min.js" integrity="sha256-HUEFyfiTnZJxCxur99FjbKYTvKSzwDaD3/x5TqHpFu4=" crossorigin="anonymous"></script>                <div id="b1555a38-c2a9-4dcd-9365-2bd937446f28" class="plotly-graph-div" style="height:410px; width:500px;"></div>            <script type="text/javascript">                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("b1555a38-c2a9-4dcd-9365-2bd937446f28")) {                    Plotly.newPlot(                        "b1555a38-c2a9-4dcd-9365-2bd937446f28",                        [{"hovertemplate":"GDP_Category=Developing\u003cbr\u003eYear=%{x}\u003cbr\u003eNumber of Countries=%{y}\u003cextra\u003e\u003c\u002fextra\u003e","legendgroup":"Developing","marker":{"color":"#636efa","pattern":{"shape":""}},"name":"Developing","orientation":"v","showlegend":true,"textposition":"auto","x":{"dtype":"i2","bdata":"oAelB6oHrwe0B7kHvgfDB8gHzQfSB9cH"},"xaxis":"x","y":{"dtype":"i1","bdata":"EA4ODg4NDAsJCQkK"},"yaxis":"y","type":"bar"},{"hovertemplate":"GDP_Category=Emerging\u003cbr\u003eYear=%{x}\u003cbr\u003eNumber of Countries=%{y}\u003cextra\u003e\u003c\u002fextra\u003e","legendgroup":"Emerging","marker":{"color":"#EF553B","pattern":{"shape":""}},"name":"Emerging","orientation":"v","showlegend":true,"textposition":"auto","x":{"dtype":"i2","bdata":"oAelB6oHrwe0B7kHvgfDB8gHzQfSB9cH"},"xaxis":"x","y":{"dtype":"i1","bdata":"CgwLCggJDAsODAsL"},"yaxis":"y","type":"bar"},{"hovertemplate":"GDP_Category=Developed\u003cbr\u003eYear=%{x}\u003cbr\u003eNumber of Countries=%{y}\u003cextra\u003e\u003c\u002fextra\u003e","legendgroup":"Developed","marker":{"color":"#00cc96","pattern":{"shape":""}},"name":"Developed","orientation":"v","showlegend":true,"textposition":"auto","x":{"dtype":"i2","bdata":"oAelB6oHrwe0B7kHvgfDB8gHzQfSB9cH"},"xaxis":"x","y":{"dtype":"i1","bdata":"BwcICQsLCQsKDA0M"},"yaxis":"y","type":"bar"}],                        {"template":{"data":{"histogram2dcontour":[{"type":"histogram2dcontour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"choropleth":[{"type":"choropleth","colorbar":{"outlinewidth":0,"ticks":""}}],"histogram2d":[{"type":"histogram2d","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"heatmap":[{"type":"heatmap","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"contourcarpet":[{"type":"contourcarpet","colorbar":{"outlinewidth":0,"ticks":""}}],"contour":[{"type":"contour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"surface":[{"type":"surface","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"mesh3d":[{"type":"mesh3d","colorbar":{"outlinewidth":0,"ticks":""}}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"parcoords":[{"type":"parcoords","line":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolargl":[{"type":"scatterpolargl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"scattergeo":[{"type":"scattergeo","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolar":[{"type":"scatterpolar","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"scattergl":[{"type":"scattergl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatter3d":[{"type":"scatter3d","line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattermap":[{"type":"scattermap","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattermapbox":[{"type":"scattermapbox","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterternary":[{"type":"scatterternary","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattercarpet":[{"type":"scattercarpet","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"type":"carpet"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}],"barpolar":[{"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"pie":[{"automargin":true,"type":"pie"}]},"layout":{"autotypenumbers":"strict","colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"hovermode":"closest","hoverlabel":{"align":"left"},"paper_bgcolor":"white","plot_bgcolor":"#E5ECF6","polar":{"bgcolor":"#E5ECF6","angularaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"radialaxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"ternary":{"bgcolor":"#E5ECF6","aaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"baxis":{"gridcolor":"white","linecolor":"white","ticks":""},"caxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]]},"xaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"yaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"scene":{"xaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"yaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"zaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"geo":{"bgcolor":"white","landcolor":"#E5ECF6","subunitcolor":"white","showland":true,"showlakes":true,"lakecolor":"white"},"title":{"x":0.05},"mapbox":{"style":"light"},"margin":{"b":0,"l":0,"r":0,"t":30}}},"xaxis":{"anchor":"y","domain":[0.0,1.0],"title":{"text":"Year"}},"yaxis":{"anchor":"x","domain":[0.0,1.0],"title":{"text":"Number of Countries"}},"legend":{"title":{"text":"GDP_Category"},"tracegroupgap":0},"title":{"text":"Evolution of Asian Countries' GDP from 1952 to 2007"},"barmode":"stack","height":410,"width":500},                        {"responsive": true}                    ).then(function(){
                             
-var gd = document.getElementById('168e8bef-ee4c-4fcf-a26c-8feba055b906');
+var gd = document.getElementById('b1555a38-c2a9-4dcd-9365-2bd937446f28');
 var x = new MutationObserver(function (mutations, observer) {{
         var display = window.getComputedStyle(gd).display;
         if (!display || display === 'none') {{
@@ -728,8 +730,8 @@ if (outputEl) {{
 <li class="fragment">Consider the mean temperature &amp; its lags:</li>
 </ul>
 <div class="fragment" style="font-size: 90%">
-<div id="1ebb3ec9" class="cell" data-execution_count="13">
-<div class="cell-output cell-output-display" data-execution_count="74">
+<div id="35f873a8" class="cell" data-execution_count="13">
+<div class="cell-output cell-output-display" data-execution_count="341">
 <div>
 <style scoped="">
     .dataframe tbody tr th:only-of-type {
@@ -809,8 +811,8 @@ if (outputEl) {{
 <li class="fragment">Correlations of our example:</li>
 </ul>
 <div class="fragment">
-<div id="40fd5d4a" class="cell" data-execution_count="14">
-<div class="cell-output cell-output-display" data-execution_count="75">
+<div id="c9a3444e" class="cell" data-execution_count="14">
+<div class="cell-output cell-output-display" data-execution_count="342">
 <div>
 <style scoped="">
     .dataframe tbody tr th:only-of-type {
@@ -876,8 +878,8 @@ if (outputEl) {{
 <li class="fragment">Let’s consider the mean temperature &amp; its lags:</li>
 </ul>
 <div class="fragment" style="font-size: 90%">
-<div id="e597dd1e" class="cell" data-execution_count="15">
-<div class="cell-output cell-output-display" data-execution_count="76">
+<div id="fb6a0d03" class="cell" data-execution_count="15">
+<div class="cell-output cell-output-display" data-execution_count="343">
 <div>
 <style scoped="">
     .dataframe tbody tr th:only-of-type {
@@ -938,7 +940,7 @@ if (outputEl) {{
 </div>
 </div>
 </div>
-<div id="8a69aa34" class="cell" data-execution_count="16">
+<div id="c52bd33c" class="cell" data-execution_count="16">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href=""></a><span class="im">from</span> statsmodels.tsa.stattools <span class="im">import</span> pacf</span>
@@ -949,7 +951,7 @@ if (outputEl) {{
 <span id="cb7-6"><a href=""></a>})</span>
 <span id="cb7-7"><a href=""></a>df_pacf.<span class="bu">round</span>(<span class="dv">3</span>).head(<span class="dv">4</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
-<div class="cell-output cell-output-display" data-execution_count="77">
+<div class="cell-output cell-output-display" data-execution_count="344">
 <div>
 <style scoped="">
     .dataframe tbody tr th:only-of-type {
@@ -1004,6 +1006,127 @@ if (outputEl) {{
 </div>
 </div></div>
 </section>
+<section class="slide level2">
+
+<h3 id="acf-pacf">ACF &amp; PACF</h3>
+<div style="font-size: 75%">
+<div id="5c24aaf0" class="cell" data-execution_count="17">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href=""></a><span class="im">import</span> requests</span>
+<span id="cb8-2"><a href=""></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb8-3"><a href=""></a><span class="im">import</span> plotly.graph_objects <span class="im">as</span> go</span>
+<span id="cb8-4"><a href=""></a><span class="im">from</span> plotly.subplots <span class="im">import</span> make_subplots</span>
+<span id="cb8-5"><a href=""></a></span>
+<span id="cb8-6"><a href=""></a>df <span class="op">=</span> pd.read_csv(<span class="st">"/Users/hassothea/Documents/Teaching/AUPP/Data_Analysis/Data_Analysis_II/data/meteo-data.csv"</span>)</span>
+<span id="cb8-7"><a href=""></a></span>
+<span id="cb8-8"><a href=""></a><span class="co"># Initialize a figure with secondary y-axis capabilities</span></span>
+<span id="cb8-9"><a href=""></a>fig0 <span class="op">=</span> make_subplots(</span>
+<span id="cb8-10"><a href=""></a>    rows<span class="op">=</span><span class="dv">1</span>, cols<span class="op">=</span><span class="dv">2</span>,</span>
+<span id="cb8-11"><a href=""></a>    vertical_spacing<span class="op">=</span><span class="fl">0.02</span></span>
+<span id="cb8-12"><a href=""></a>)</span>
+<span id="cb8-13"><a href=""></a></span>
+<span id="cb8-14"><a href=""></a>fig0.add_trace(</span>
+<span id="cb8-15"><a href=""></a>    go.Scatter(</span>
+<span id="cb8-16"><a href=""></a>        x<span class="op">=</span>df[<span class="st">'time'</span>], </span>
+<span id="cb8-17"><a href=""></a>        y<span class="op">=</span>df[<span class="st">'precipitation'</span>], </span>
+<span id="cb8-18"><a href=""></a>        name<span class="op">=</span><span class="st">"Precipitation (mm)"</span>, </span>
+<span id="cb8-19"><a href=""></a>        mode<span class="op">=</span><span class="st">'lines'</span>,</span>
+<span id="cb8-20"><a href=""></a>        line<span class="op">=</span><span class="bu">dict</span>(color<span class="op">=</span><span class="st">"#5D9CEC"</span>, width<span class="op">=</span><span class="dv">2</span>),</span>
+<span id="cb8-21"><a href=""></a>        opacity<span class="op">=</span><span class="fl">0.8</span>,</span>
+<span id="cb8-22"><a href=""></a>        showlegend<span class="op">=</span><span class="va">True</span></span>
+<span id="cb8-23"><a href=""></a>    ),</span>
+<span id="cb8-24"><a href=""></a>    row<span class="op">=</span><span class="dv">1</span>, col<span class="op">=</span><span class="dv">1</span></span>
+<span id="cb8-25"><a href=""></a>)</span>
+<span id="cb8-26"><a href=""></a></span>
+<span id="cb8-27"><a href=""></a><span class="co"># Add PM2.5 as a Line chart (Primary Y-axis)</span></span>
+<span id="cb8-28"><a href=""></a>fig0.add_trace(</span>
+<span id="cb8-29"><a href=""></a>    go.Scatter(</span>
+<span id="cb8-30"><a href=""></a>        x<span class="op">=</span>df[<span class="st">'time'</span>], </span>
+<span id="cb8-31"><a href=""></a>        y<span class="op">=</span>df[<span class="st">'pm2_5'</span>], </span>
+<span id="cb8-32"><a href=""></a>        name<span class="op">=</span><span class="st">"PM2.5 (µg/m³)"</span>, </span>
+<span id="cb8-33"><a href=""></a>        mode<span class="op">=</span><span class="st">'lines'</span>, </span>
+<span id="cb8-34"><a href=""></a>        line<span class="op">=</span><span class="bu">dict</span>(color<span class="op">=</span><span class="st">'#E56353'</span>, width<span class="op">=</span><span class="dv">2</span>),</span>
+<span id="cb8-35"><a href=""></a>        showlegend<span class="op">=</span><span class="va">True</span></span>
+<span id="cb8-36"><a href=""></a>    ),</span>
+<span id="cb8-37"><a href=""></a>    row<span class="op">=</span><span class="dv">1</span>, col<span class="op">=</span><span class="dv">2</span></span>
+<span id="cb8-38"><a href=""></a>)</span>
+<span id="cb8-39"><a href=""></a></span>
+<span id="cb8-40"><a href=""></a>fig0.update_layout(</span>
+<span id="cb8-41"><a href=""></a>    title<span class="op">=</span><span class="st">"PM2.5 and Precipitation in Phnom Penh (Past 30 Days)&lt;br&gt;Source: &lt;a href='https://open-meteo.com'&gt;Open-Mete API&lt;/a&gt;"</span>,</span>
+<span id="cb8-42"><a href=""></a>    width<span class="op">=</span><span class="dv">950</span>,</span>
+<span id="cb8-43"><a href=""></a>    height<span class="op">=</span><span class="dv">210</span>,</span>
+<span id="cb8-44"><a href=""></a>    margin<span class="op">=</span><span class="bu">dict</span>(l<span class="op">=</span><span class="dv">20</span>, r<span class="op">=</span><span class="dv">20</span>, t<span class="op">=</span><span class="dv">60</span>, b<span class="op">=</span><span class="dv">20</span>))</span>
+<span id="cb8-45"><a href=""></a></span>
+<span id="cb8-46"><a href=""></a><span class="co"># Customize axes aesthetics</span></span>
+<span id="cb8-47"><a href=""></a>fig0.update_xaxes(showgrid<span class="op">=</span><span class="va">True</span>, gridwidth<span class="op">=</span><span class="dv">1</span>, gridcolor<span class="op">=</span><span class="st">'lightgray'</span>, title_text<span class="op">=</span><span class="st">"Day"</span>)</span>
+<span id="cb8-48"><a href=""></a>fig0.update_yaxes(title_text<span class="op">=</span><span class="st">"&lt;b&gt;PM2.5&lt;/b&gt; (µg/m³)"</span>, color<span class="op">=</span><span class="st">"#E56353"</span>, showgrid<span class="op">=</span><span class="va">False</span>, row<span class="op">=</span><span class="dv">1</span>, col<span class="op">=</span><span class="dv">2</span>)</span>
+<span id="cb8-49"><a href=""></a>fig0.update_yaxes(title_text<span class="op">=</span><span class="st">"&lt;b&gt;Precipitation&lt;/b&gt; (mm)"</span>, color<span class="op">=</span><span class="st">"#5D9CEC"</span>, showgrid<span class="op">=</span><span class="va">False</span>, row<span class="op">=</span><span class="dv">1</span>, col<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb8-50"><a href=""></a>fig0.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display">
+<div>            <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/MathJax.js?config=TeX-AMS-MML_SVG"></script><script type="text/javascript">if (window.MathJax && window.MathJax.Hub && window.MathJax.Hub.Config) {window.MathJax.Hub.Config({SVG: {font: "STIX-Web"}});}</script>                <script type="text/javascript">window.PlotlyConfig = {MathJaxConfig: 'local'};</script>
+        <script charset="utf-8" src="https://cdn.plot.ly/plotly-3.1.1.min.js" integrity="sha256-HUEFyfiTnZJxCxur99FjbKYTvKSzwDaD3/x5TqHpFu4=" crossorigin="anonymous"></script>                <div id="16cc2698-74bb-427a-b0ba-21e884aa263b" class="plotly-graph-div" style="height:210px; width:950px;"></div>            <script type="text/javascript">                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("16cc2698-74bb-427a-b0ba-21e884aa263b")) {                    Plotly.newPlot(                        "16cc2698-74bb-427a-b0ba-21e884aa263b",                        [{"line":{"color":"#5D9CEC","width":2},"mode":"lines","name":"Precipitation (mm)","opacity":0.8,"showlegend":true,"x":["2026-09-03 00:00:00","2026-09-03 01:00:00","2026-09-03 02:00:00","2026-09-03 03:00:00","2026-09-03 04:00:00","2026-09-03 05:00:00","2026-09-03 06:00:00","2026-09-03 07:00:00","2026-09-03 08:00:00","2026-09-03 09:00:00","2026-09-03 10:00:00","2026-09-03 11:00:00","2026-09-03 12:00:00","2026-09-03 13:00:00","2026-09-03 14:00:00","2026-09-03 15:00:00","2026-09-03 16:00:00","2026-09-03 17:00:00","2026-09-03 18:00:00","2026-09-03 19:00:00","2026-09-03 20:00:00","2026-09-03 21:00:00","2026-09-03 22:00:00","2026-09-03 23:00:00","2026-09-04 00:00:00","2026-09-04 01:00:00","2026-09-04 02:00:00","2026-09-04 03:00:00","2026-09-04 04:00:00","2026-09-04 05:00:00","2026-09-04 06:00:00","2026-09-04 07:00:00","2026-09-04 08:00:00","2026-09-04 09:00:00","2026-09-04 10:00:00","2026-09-04 11:00:00","2026-09-04 12:00:00","2026-09-04 13:00:00","2026-09-04 14:00:00","2026-09-04 15:00:00","2026-09-04 16:00:00","2026-09-04 17:00:00","2026-09-04 18:00:00","2026-09-04 19:00:00","2026-09-04 20:00:00","2026-09-04 21:00:00","2026-09-04 22:00:00","2026-09-04 23:00:00","2026-09-05 00:00:00","2026-09-05 01:00:00","2026-09-05 02:00:00","2026-09-05 03:00:00","2026-09-05 04:00:00","2026-09-05 05:00:00","2026-09-05 06:00:00","2026-09-05 07:00:00","2026-09-05 08:00:00","2026-09-05 09:00:00","2026-09-05 10:00:00","2026-09-05 11:00:00","2026-09-05 12:00:00","2026-09-05 13:00:00","2026-09-05 14:00:00","2026-09-05 15:00:00","2026-09-05 16:00:00","2026-09-05 17:00:00","2026-09-05 18:00:00","2026-09-05 19:00:00","2026-09-05 20:00:00","2026-09-05 21:00:00","2026-09-05 22:00:00","2026-09-05 23:00:00","2026-09-06 00:00:00","2026-09-06 01:00:00","2026-09-06 02:00:00","2026-09-06 03:00:00","2026-09-06 04:00:00","2026-09-06 05:00:00","2026-09-06 06:00:00","2026-09-06 07:00:00","2026-09-06 08:00:00","2026-09-06 09:00:00","2026-09-06 10:00:00","2026-09-06 11:00:00","2026-09-06 12:00:00","2026-09-06 13:00:00","2026-09-06 14:00:00","2026-09-06 15:00:00","2026-09-06 16:00:00","2026-09-06 17:00:00","2026-09-06 18:00:00","2026-09-06 19:00:00","2026-09-06 20:00:00","2026-09-06 21:00:00","2026-09-06 22:00:00","2026-09-06 23:00:00","2026-09-07 00:00:00","2026-09-07 01:00:00","2026-09-07 02:00:00","2026-09-07 03:00:00","2026-09-07 04:00:00","2026-09-07 05:00:00","2026-09-07 06:00:00","2026-09-07 07:00:00","2026-09-07 08:00:00","2026-09-07 09:00:00","2026-09-07 10:00:00","2026-09-07 11:00:00","2026-09-07 12:00:00","2026-09-07 13:00:00","2026-09-07 14:00:00","2026-09-07 15:00:00","2026-09-07 16:00:00","2026-09-07 17:00:00","2026-09-07 18:00:00","2026-09-07 19:00:00","2026-09-07 20:00:00","2026-09-07 21:00:00","2026-09-07 22:00:00","2026-09-07 23:00:00","2026-09-08 00:00:00","2026-09-08 01:00:00","2026-09-08 02:00:00","2026-09-08 03:00:00","2026-09-08 04:00:00","2026-09-08 05:00:00","2026-09-08 06:00:00","2026-09-08 07:00:00","2026-09-08 08:00:00","2026-09-08 09:00:00","2026-09-08 10:00:00","2026-09-08 11:00:00","2026-09-08 12:00:00","2026-09-08 13:00:00","2026-09-08 14:00:00","2026-09-08 15:00:00","2026-09-08 16:00:00","2026-09-08 17:00:00","2026-09-08 18:00:00","2026-09-08 19:00:00","2026-09-08 20:00:00","2026-09-08 21:00:00","2026-09-08 22:00:00","2026-09-08 23:00:00","2026-09-09 00:00:00","2026-09-09 01:00:00","2026-09-09 02:00:00","2026-09-09 03:00:00","2026-09-09 04:00:00","2026-09-09 05:00:00","2026-09-09 06:00:00","2026-09-09 07:00:00","2026-09-09 08:00:00","2026-09-09 09:00:00","2026-09-09 10:00:00","2026-09-09 11:00:00","2026-09-09 12:00:00","2026-09-09 13:00:00","2026-09-09 14:00:00","2026-09-09 15:00:00","2026-09-09 16:00:00","2026-09-09 17:00:00","2026-09-09 18:00:00","2026-09-09 19:00:00","2026-09-09 20:00:00","2026-09-09 21:00:00","2026-09-09 22:00:00","2026-09-09 23:00:00","2026-09-10 00:00:00","2026-09-10 01:00:00","2026-09-10 02:00:00","2026-09-10 03:00:00","2026-09-10 04:00:00","2026-09-10 05:00:00","2026-09-10 06:00:00","2026-09-10 07:00:00","2026-09-10 08:00:00","2026-09-10 09:00:00","2026-09-10 10:00:00","2026-09-10 11:00:00","2026-09-10 12:00:00","2026-09-10 13:00:00","2026-09-10 14:00:00","2026-09-10 15:00:00","2026-09-10 16:00:00","2026-09-10 17:00:00","2026-09-10 18:00:00","2026-09-10 19:00:00","2026-09-10 20:00:00","2026-09-10 21:00:00","2026-09-10 22:00:00","2026-09-10 23:00:00","2026-09-11 00:00:00","2026-09-11 01:00:00","2026-09-11 02:00:00","2026-09-11 03:00:00","2026-09-11 04:00:00","2026-09-11 05:00:00","2026-09-11 06:00:00","2026-09-11 07:00:00","2026-09-11 08:00:00","2026-09-11 09:00:00","2026-09-11 10:00:00","2026-09-11 11:00:00","2026-09-11 12:00:00","2026-09-11 13:00:00","2026-09-11 14:00:00","2026-09-11 15:00:00","2026-09-11 16:00:00","2026-09-11 17:00:00","2026-09-11 18:00:00","2026-09-11 19:00:00","2026-09-11 20:00:00","2026-09-11 21:00:00","2026-09-11 22:00:00","2026-09-11 23:00:00","2026-09-12 00:00:00","2026-09-12 01:00:00","2026-09-12 02:00:00","2026-09-12 03:00:00","2026-09-12 04:00:00","2026-09-12 05:00:00","2026-09-12 06:00:00","2026-09-12 07:00:00","2026-09-12 08:00:00","2026-09-12 09:00:00","2026-09-12 10:00:00","2026-09-12 11:00:00","2026-09-12 12:00:00","2026-09-12 13:00:00","2026-09-12 14:00:00","2026-09-12 15:00:00","2026-09-12 16:00:00","2026-09-12 17:00:00","2026-09-12 18:00:00","2026-09-12 19:00:00","2026-09-12 20:00:00","2026-09-12 21:00:00","2026-09-12 22:00:00","2026-09-12 23:00:00","2026-09-13 00:00:00","2026-09-13 01:00:00","2026-09-13 02:00:00","2026-09-13 03:00:00","2026-09-13 04:00:00","2026-09-13 05:00:00","2026-09-13 06:00:00","2026-09-13 07:00:00","2026-09-13 08:00:00","2026-09-13 09:00:00","2026-09-13 10:00:00","2026-09-13 11:00:00","2026-09-13 12:00:00","2026-09-13 13:00:00","2026-09-13 14:00:00","2026-09-13 15:00:00","2026-09-13 16:00:00","2026-09-13 17:00:00","2026-09-13 18:00:00","2026-09-13 19:00:00","2026-09-13 20:00:00","2026-09-13 21:00:00","2026-09-13 22:00:00","2026-09-13 23:00:00","2026-09-14 00:00:00","2026-09-14 01:00:00","2026-09-14 02:00:00","2026-09-14 03:00:00","2026-09-14 04:00:00","2026-09-14 05:00:00","2026-09-14 06:00:00","2026-09-14 07:00:00","2026-09-14 08:00:00","2026-09-14 09:00:00","2026-09-14 10:00:00","2026-09-14 11:00:00","2026-09-14 12:00:00","2026-09-14 13:00:00","2026-09-14 14:00:00","2026-09-14 15:00:00","2026-09-14 16:00:00","2026-09-14 17:00:00","2026-09-14 18:00:00","2026-09-14 19:00:00","2026-09-14 20:00:00","2026-09-14 21:00:00","2026-09-14 22:00:00","2026-09-14 23:00:00","2026-09-15 00:00:00","2026-09-15 01:00:00","2026-09-15 02:00:00","2026-09-15 03:00:00","2026-09-15 04:00:00","2026-09-15 05:00:00","2026-09-15 06:00:00","2026-09-15 07:00:00","2026-09-15 08:00:00","2026-09-15 09:00:00","2026-09-15 10:00:00","2026-09-15 11:00:00","2026-09-15 12:00:00","2026-09-15 13:00:00","2026-09-15 14:00:00","2026-09-15 15:00:00","2026-09-15 16:00:00","2026-09-15 17:00:00","2026-09-15 18:00:00","2026-09-15 19:00:00","2026-09-15 20:00:00","2026-09-15 21:00:00","2026-09-15 22:00:00","2026-09-15 23:00:00","2026-09-16 00:00:00","2026-09-16 01:00:00","2026-09-16 02:00:00","2026-09-16 03:00:00","2026-09-16 04:00:00","2026-09-16 05:00:00","2026-09-16 06:00:00","2026-09-16 07:00:00","2026-09-16 08:00:00","2026-09-16 09:00:00","2026-09-16 10:00:00","2026-09-16 11:00:00","2026-09-16 12:00:00","2026-09-16 13:00:00","2026-09-16 14:00:00","2026-09-16 15:00:00","2026-09-16 16:00:00","2026-09-16 17:00:00","2026-09-16 18:00:00","2026-09-16 19:00:00","2026-09-16 20:00:00","2026-09-16 21:00:00","2026-09-16 22:00:00","2026-09-16 23:00:00","2026-09-17 00:00:00","2026-09-17 01:00:00","2026-09-17 02:00:00","2026-09-17 03:00:00","2026-09-17 04:00:00","2026-09-17 05:00:00","2026-09-17 06:00:00","2026-09-17 07:00:00","2026-09-17 08:00:00","2026-09-17 09:00:00","2026-09-17 10:00:00","2026-09-17 11:00:00","2026-09-17 12:00:00","2026-09-17 13:00:00","2026-09-17 14:00:00","2026-09-17 15:00:00","2026-09-17 16:00:00","2026-09-17 17:00:00","2026-09-17 18:00:00","2026-09-17 19:00:00","2026-09-17 20:00:00","2026-09-17 21:00:00","2026-09-17 22:00:00","2026-09-17 23:00:00","2026-09-18 00:00:00","2026-09-18 01:00:00","2026-09-18 02:00:00","2026-09-18 03:00:00","2026-09-18 04:00:00","2026-09-18 05:00:00","2026-09-18 06:00:00","2026-09-18 07:00:00","2026-09-18 08:00:00","2026-09-18 09:00:00","2026-09-18 10:00:00","2026-09-18 11:00:00","2026-09-18 12:00:00","2026-09-18 13:00:00","2026-09-18 14:00:00","2026-09-18 15:00:00","2026-09-18 16:00:00","2026-09-18 17:00:00","2026-09-18 18:00:00","2026-09-18 19:00:00","2026-09-18 20:00:00","2026-09-18 21:00:00","2026-09-18 22:00:00","2026-09-18 23:00:00","2026-09-19 00:00:00","2026-09-19 01:00:00","2026-09-19 02:00:00","2026-09-19 03:00:00","2026-09-19 04:00:00","2026-09-19 05:00:00","2026-09-19 06:00:00","2026-09-19 07:00:00","2026-09-19 08:00:00","2026-09-19 09:00:00","2026-09-19 10:00:00","2026-09-19 11:00:00","2026-09-19 12:00:00","2026-09-19 13:00:00","2026-09-19 14:00:00","2026-09-19 15:00:00","2026-09-19 16:00:00","2026-09-19 17:00:00","2026-09-19 18:00:00","2026-09-19 19:00:00","2026-09-19 20:00:00","2026-09-19 21:00:00","2026-09-19 22:00:00","2026-09-19 23:00:00","2026-09-20 00:00:00","2026-09-20 01:00:00","2026-09-20 02:00:00","2026-09-20 03:00:00","2026-09-20 04:00:00","2026-09-20 05:00:00","2026-09-20 06:00:00","2026-09-20 07:00:00","2026-09-20 08:00:00","2026-09-20 09:00:00","2026-09-20 10:00:00","2026-09-20 11:00:00","2026-09-20 12:00:00","2026-09-20 13:00:00","2026-09-20 14:00:00","2026-09-20 15:00:00","2026-09-20 16:00:00","2026-09-20 17:00:00","2026-09-20 18:00:00","2026-09-20 19:00:00","2026-09-20 20:00:00","2026-09-20 21:00:00","2026-09-20 22:00:00","2026-09-20 23:00:00","2026-09-21 00:00:00","2026-09-21 01:00:00","2026-09-21 02:00:00","2026-09-21 03:00:00","2026-09-21 04:00:00","2026-09-21 05:00:00","2026-09-21 06:00:00","2026-09-21 07:00:00","2026-09-21 08:00:00","2026-09-21 09:00:00","2026-09-21 10:00:00","2026-09-21 11:00:00","2026-09-21 12:00:00","2026-09-21 13:00:00","2026-09-21 14:00:00","2026-09-21 15:00:00","2026-09-21 16:00:00","2026-09-21 17:00:00","2026-09-21 18:00:00","2026-09-21 19:00:00","2026-09-21 20:00:00","2026-09-21 21:00:00","2026-09-21 22:00:00","2026-09-21 23:00:00","2026-09-22 00:00:00","2026-09-22 01:00:00","2026-09-22 02:00:00","2026-09-22 03:00:00","2026-09-22 04:00:00","2026-09-22 05:00:00","2026-09-22 06:00:00","2026-09-22 07:00:00","2026-09-22 08:00:00","2026-09-22 09:00:00","2026-09-22 10:00:00","2026-09-22 11:00:00","2026-09-22 12:00:00","2026-09-22 13:00:00","2026-09-22 14:00:00","2026-09-22 15:00:00","2026-09-22 16:00:00","2026-09-22 17:00:00","2026-09-22 18:00:00","2026-09-22 19:00:00","2026-09-22 20:00:00","2026-09-22 21:00:00","2026-09-22 22:00:00","2026-09-22 23:00:00","2026-09-23 00:00:00","2026-09-23 01:00:00","2026-09-23 02:00:00","2026-09-23 03:00:00","2026-09-23 04:00:00","2026-09-23 05:00:00","2026-09-23 06:00:00","2026-09-23 07:00:00","2026-09-23 08:00:00","2026-09-23 09:00:00","2026-09-23 10:00:00","2026-09-23 11:00:00","2026-09-23 12:00:00","2026-09-23 13:00:00","2026-09-23 14:00:00","2026-09-23 15:00:00","2026-09-23 16:00:00","2026-09-23 17:00:00","2026-09-23 18:00:00","2026-09-23 19:00:00","2026-09-23 20:00:00","2026-09-23 21:00:00","2026-09-23 22:00:00","2026-09-23 23:00:00","2026-09-24 00:00:00","2026-09-24 01:00:00","2026-09-24 02:00:00","2026-09-24 03:00:00","2026-09-24 04:00:00","2026-09-24 05:00:00","2026-09-24 06:00:00","2026-09-24 07:00:00","2026-09-24 08:00:00","2026-09-24 09:00:00","2026-09-24 10:00:00","2026-09-24 11:00:00","2026-09-24 12:00:00","2026-09-24 13:00:00","2026-09-24 14:00:00","2026-09-24 15:00:00","2026-09-24 16:00:00","2026-09-24 17:00:00","2026-09-24 18:00:00","2026-09-24 19:00:00","2026-09-24 20:00:00","2026-09-24 21:00:00","2026-09-24 22:00:00","2026-09-24 23:00:00","2026-09-25 00:00:00","2026-09-25 01:00:00","2026-09-25 02:00:00","2026-09-25 03:00:00","2026-09-25 04:00:00","2026-09-25 05:00:00","2026-09-25 06:00:00","2026-09-25 07:00:00","2026-09-25 08:00:00","2026-09-25 09:00:00","2026-09-25 10:00:00","2026-09-25 11:00:00","2026-09-25 12:00:00","2026-09-25 13:00:00","2026-09-25 14:00:00","2026-09-25 15:00:00","2026-09-25 16:00:00","2026-09-25 17:00:00","2026-09-25 18:00:00","2026-09-25 19:00:00","2026-09-25 20:00:00","2026-09-25 21:00:00","2026-09-25 22:00:00","2026-09-25 23:00:00","2026-09-26 00:00:00","2026-09-26 01:00:00","2026-09-26 02:00:00","2026-09-26 03:00:00","2026-09-26 04:00:00","2026-09-26 05:00:00","2026-09-26 06:00:00","2026-09-26 07:00:00","2026-09-26 08:00:00","2026-09-26 09:00:00","2026-09-26 10:00:00","2026-09-26 11:00:00","2026-09-26 12:00:00","2026-09-26 13:00:00","2026-09-26 14:00:00","2026-09-26 15:00:00","2026-09-26 16:00:00","2026-09-26 17:00:00","2026-09-26 18:00:00","2026-09-26 19:00:00","2026-09-26 20:00:00","2026-09-26 21:00:00","2026-09-26 22:00:00","2026-09-26 23:00:00","2026-09-27 00:00:00","2026-09-27 01:00:00","2026-09-27 02:00:00","2026-09-27 03:00:00","2026-09-27 04:00:00","2026-09-27 05:00:00","2026-09-27 06:00:00","2026-09-27 07:00:00","2026-09-27 08:00:00","2026-09-27 09:00:00","2026-09-27 10:00:00","2026-09-27 11:00:00","2026-09-27 12:00:00","2026-09-27 13:00:00","2026-09-27 14:00:00","2026-09-27 15:00:00","2026-09-27 16:00:00","2026-09-27 17:00:00","2026-09-27 18:00:00","2026-09-27 19:00:00","2026-09-27 20:00:00","2026-09-27 21:00:00","2026-09-27 22:00:00","2026-09-27 23:00:00","2026-09-28 00:00:00","2026-09-28 01:00:00","2026-09-28 02:00:00","2026-09-28 03:00:00","2026-09-28 04:00:00","2026-09-28 05:00:00","2026-09-28 06:00:00","2026-09-28 07:00:00","2026-09-28 08:00:00","2026-09-28 09:00:00","2026-09-28 10:00:00","2026-09-28 11:00:00","2026-09-28 12:00:00","2026-09-28 13:00:00","2026-09-28 14:00:00","2026-09-28 15:00:00","2026-09-28 16:00:00","2026-09-28 17:00:00","2026-09-28 18:00:00","2026-09-28 19:00:00","2026-09-28 20:00:00","2026-09-28 21:00:00","2026-09-28 22:00:00","2026-09-28 23:00:00","2026-09-29 00:00:00","2026-09-29 01:00:00","2026-09-29 02:00:00","2026-09-29 03:00:00","2026-09-29 04:00:00","2026-09-29 05:00:00","2026-09-29 06:00:00","2026-09-29 07:00:00","2026-09-29 08:00:00","2026-09-29 09:00:00","2026-09-29 10:00:00","2026-09-29 11:00:00","2026-09-29 12:00:00","2026-09-29 13:00:00","2026-09-29 14:00:00","2026-09-29 15:00:00","2026-09-29 16:00:00","2026-09-29 17:00:00","2026-09-29 18:00:00","2026-09-29 19:00:00","2026-09-29 20:00:00","2026-09-29 21:00:00","2026-09-29 22:00:00","2026-09-29 23:00:00","2026-09-30 00:00:00","2026-09-30 01:00:00","2026-09-30 02:00:00","2026-09-30 03:00:00","2026-09-30 04:00:00","2026-09-30 05:00:00","2026-09-30 06:00:00","2026-09-30 07:00:00","2026-09-30 08:00:00","2026-09-30 09:00:00","2026-09-30 10:00:00","2026-09-30 11:00:00","2026-09-30 12:00:00","2026-09-30 13:00:00","2026-09-30 14:00:00","2026-09-30 15:00:00","2026-09-30 16:00:00","2026-09-30 17:00:00","2026-09-30 18:00:00","2026-09-30 19:00:00","2026-09-30 20:00:00","2026-09-30 21:00:00","2026-09-30 22:00:00","2026-09-30 23:00:00","2026-10-01 00:00:00","2026-10-01 01:00:00","2026-10-01 02:00:00","2026-10-01 03:00:00","2026-10-01 04:00:00","2026-10-01 05:00:00","2026-10-01 06:00:00","2026-10-01 07:00:00","2026-10-01 08:00:00","2026-10-01 09:00:00","2026-10-01 10:00:00","2026-10-01 11:00:00","2026-10-01 12:00:00","2026-10-01 13:00:00","2026-10-01 14:00:00","2026-10-01 15:00:00","2026-10-01 16:00:00","2026-10-01 17:00:00","2026-10-01 18:00:00","2026-10-01 19:00:00","2026-10-01 20:00:00","2026-10-01 21:00:00","2026-10-01 22:00:00","2026-10-01 23:00:00","2026-10-02 00:00:00","2026-10-02 01:00:00","2026-10-02 02:00:00","2026-10-02 03:00:00","2026-10-02 04:00:00","2026-10-02 05:00:00","2026-10-02 06:00:00","2026-10-02 07:00:00","2026-10-02 08:00:00","2026-10-02 09:00:00","2026-10-02 10:00:00","2026-10-02 11:00:00","2026-10-02 12:00:00","2026-10-02 13:00:00","2026-10-02 14:00:00","2026-10-02 15:00:00","2026-10-02 16:00:00","2026-10-02 17:00:00","2026-10-02 18:00:00","2026-10-02 19:00:00","2026-10-02 20:00:00","2026-10-02 21:00:00","2026-10-02 22:00:00","2026-10-02 23:00:00"],"y":{"dtype":"f8","bdata":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADMzMzMzM9M\u002fAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAJqZmZmZmbk\u002fmpmZmZmZuT+amZmZmZnJP5qZmZmZmQVAmpmZmZmZyT+amZmZmZm5P5qZmZmZmbk\u002fAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACamZmZmZm5PwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAM3MzMzMzOw\u002fmpmZmZmZyT+amZmZmZm5PzMzMzMzM+M\u002fmpmZmZmZ2T8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADgP2ZmZmZmZuY\u002fAAAAAAAAAACamZmZmZnJPzMzMzMzM9M\u002fAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADMzMzMzM+M\u002fAAAAAAAA4D+amZmZmZnJPwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAZmZmZmZm5j+amZmZmZnJP5qZmZmZmbk\u002fAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACamZmZmZkFQDMzMzMzM+M\u002fZmZmZmZm5j9mZmZmZmbmP5qZmZmZmbk\u002fAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAmpmZmZmZyT8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAJqZmZmZmbk\u002fmpmZmZmZuT+amZmZmZm5PzMzMzMzMxVAmpmZmZmZuT8AAAAAAAAAAJqZmZmZmdk\u002fmpmZmZmZyT+amZmZmZm5P5qZmZmZmbk\u002fMzMzMzMz0z8zMzMzMzPTP5qZmZmZmbk\u002fAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMzMzMzMz0z8AAAAAAADgP2ZmZmZmZuY\u002fAAAAAAAAAACamZmZmZm5P5qZmZmZmek\u002fAAAAAAAA4D8zMzMzMzPTPwAAAAAAAAAAAAAAAAAAAACamZmZmZm5PwAAAAAAABxAzczMzMzM9D8zMzMzMzMXQM3MzMzMzBRAzczMzMzM9D+amZmZmZnZPwAAAAAAAPg\u002fZmZmZmZm5j8zMzMzMzPjP5qZmZmZmdk\u002fAAAAAAAA4D8zMzMzMzPTPwAAAAAAAAAAAAAAAAAAAACamZmZmZnJP5qZmZmZmek\u002fAAAAAAAA4D+amZmZmZm5PwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAmpmZmZmZuT+amZmZmZm5P83MzMzMzOw\u002fmpmZmZmZuT8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAzMzMzMzPzPzMzMzMzM\u002fM\u002fmpmZmZmZ6T8AAAAAAADgP5qZmZmZmdk\u002fAAAAAAAA4D\u002fNzMzMzMz0P83MzMzMzPQ\u002fAAAAAAAA8D8AAAAAAADgPzMzMzMzM9M\u002fAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAmpmZmZmZuT8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOA\u002fMzMzMzMz+z+amZmZmZkJQAAAAAAAAPA\u002fmpmZmZmZ8T8zMzMzMzPzP5qZmZmZmdk\u002fAAAAAAAA4D8zMzMzMzPjPzMzMzMzM9M\u002fmpmZmZmZ2T\u002fNzMzMzMzsPwAAAAAAAPA\u002fzczMzMzM9D8AAAAAAAD4PwAAAAAAAAAAAAAAAAAAAACamZmZmZm5P5qZmZmZmbk\u002fmpmZmZmZuT\u002fNzMzMzMz0PzMzMzMzM+M\u002fmpmZmZmZuT8AAAAAAAAEQAAAAAAAABZAzczMzMzMBEAzMzMzMzPTPwAAAAAAAPA\u002fAAAAAAAAAAAzMzMzMzPjPwAAAAAAAOA\u002fmpmZmZmZuT8AAAAAAAAAAAAAAAAAAAAAmpmZmZmZuT8AAAAAAAAAAGZmZmZmZuY\u002fmpmZmZmZyT8AAAAAAAAAAAAAAAAAAAAAmpmZmZmZuT+amZmZmZm5PzMzMzMzM9M\u002fAAAAAAAAAAAAAAAAAAAAAJqZmZmZmbk\u002fAAAAAAAAAACamZmZmZnJP5qZmZmZmbk\u002fmpmZmZmZyT8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAJqZmZmZmek\u002fAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAJqZmZmZmbk\u002fmpmZmZmZyT8AAAAAAAAAAAAAAAAAAAAAMzMzMzMz0z8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADNzMzMzMz0PzMzMzMzM+M\u002fmpmZmZmZuT8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACamZmZmZm5PwAAAAAAAOA\u002fmpmZmZmZyT8AAAAAAAAAAAAAAAAAAOA\u002fmpmZmZmZ2T+amZmZmZnJPwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACamZmZmZm5P5qZmZmZmdk\u002fAAAAAAAAAACamZmZmZnJP5qZmZmZmck\u002fmpmZmZmZuT+amZmZmZnJPwAAAAAAAAAAmpmZmZmZuT+amZmZmZm5PwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAJqZmZmZmbk\u002fmpmZmZmZuT+amZmZmZnJP5qZmZmZmbk\u002fAAAAAAAAAAAAAAAAAAAAAJqZmZmZmbk\u002fAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAmpmZmZmZuT+amZmZmZm5P5qZmZmZmfE\u002fAAAAAAAA4D\u002fNzMzMzMzsP5qZmZmZmRNAMzMzMzMz8z8zMzMzMzPTP5qZmZmZmbk\u002fAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACamZmZmZm5P5qZmZmZmbk\u002fmpmZmZmZuT+amZmZmZnJP5qZmZmZmbk\u002fAAAAAAAAAAAAAAAAAAAAAJqZmZmZmck\u002fAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOA\u002fAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGZmZmZmZuY\u002fmpmZmZmZ8T+amZmZmZnxP5qZmZmZmdk\u002fAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACamZmZmZm5PwAAAAAAAAAAAAAAAAAAAAAzMzMzMzPzP2ZmZmZmZv4\u002fAAAAAAAA4D+amZmZmZnJPwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADMzMzMzM+M\u002fZmZmZmZm9j+amZmZmZnxPwAAAAAAAPA\u002fmpmZmZmZ2T+amZmZmZm5P5qZmZmZmbk\u002fAAAAAAAAAAAAAAAAAAAAADMzMzMzM9M\u002fmpmZmZmZyT+amZmZmZm5P5qZmZmZmck\u002fmpmZmZmZuT+amZmZmZm5PwAAAAAAAPg\u002fAAAAAAAAAACamZmZmZm5P5qZmZmZmbk\u002fAAAAAAAAAAAzMzMzMzPjP5qZmZmZmck\u002fmpmZmZmZuT8AAAAAAADgPzMzMzMzM+M\u002fmpmZmZmZ6T9mZmZmZmb+P5qZmZmZmdk\u002fMzMzMzMz0z8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADMzMzMzM9M\u002fMzMzMzMz4z8AAAAAAADgP83MzMzMzOw\u002fMzMzMzMz4z8zMzMzMzPTPwAAAAAAAPA\u002fmpmZmZmZyT8AAAAAAAAEQM3MzMzMzCJAMzMzMzMzF0CamZmZmZkTQGZmZmZmZhZAZmZmZmZmIEAzMzMzMzMVQGZmZmZmZv4\u002fAAAAAAAA8D8zMzMzMzPjP83MzMzMzOw\u002fzczMzMzM7D8AAAAAAADwPzMzMzMzM9M\u002fmpmZmZmZ2T+amZmZmZnZP2ZmZmZmZv4\u002fmpmZmZmZ8T+amZmZmZnpP2ZmZmZmZvY\u002fAAAAAAAA4D\u002fNzMzMzMwEQJqZmZmZmbk\u002fAAAAAAAAAACamZmZmZnxP83MzMzMzOw\u002fAAAAAAAA+D+amZmZmZnZP5qZmZmZmfk\u002fZmZmZmZm5j\u002fNzMzMzMzsPwAAAAAAAOA\u002fmpmZmZmZ2T+amZmZmZnJP5qZmZmZmfk\u002fMzMzMzMz0z+amZmZmZnJP5qZmZmZmdk\u002fzczMzMzM7D8zMzMzMzPjP5qZmZmZmck\u002fMzMzMzMz0z8zMzMzMzPTP5qZmZmZmbk\u002fMzMzMzMzA0AAAAAAAAD4PzMzMzMzM+M\u002fmpmZmZmZ6T8zMzMzMzPTPzMzMzMzM9M\u002fmpmZmZmZ6T+amZmZmZkBQGZmZmZmZuY\u002fmpmZmZmZuT8AAAAAAADwPzMzMzMzMwNAZmZmZmZm9j\u002fNzMzMzMzsPzMzMzMzM\u002fM\u002fZmZmZmZm\u002fj+amZmZmZnZP5qZmZmZmek\u002fAAAAAAAA4D+amZmZmZm5PwAAAAAAAAAAAAAAAAAAAACamZmZmZm5P5qZmZmZmbk\u002fMzMzMzMz0z8AAAAAAADwP5qZmZmZmek\u002fMzMzMzMz0z8AAAAAAAAAAJqZmZmZmck\u002fZmZmZmZm9j9mZmZmZmYCQDMzMzMzM+M\u002fmpmZmZmZyT8AAAAAAAAAADMzMzMzMw9AmpmZmZmZ2T8AAAAAAADgPwAAAAAAAAAAmpmZmZmZ8T+amZmZmZkJQM3MzMzMzPw\u002fmpmZmZmZyT+amZmZmZm5PwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADMzMzMzM+M\u002fmpmZmZmZ8T+amZmZmZnJP5qZmZmZmbk\u002fmpmZmZmZuT8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAmpmZmZmZuT8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAJqZmZmZmbk\u002fmpmZmZmZuT+amZmZmZm5PwAAAAAAAAAAmpmZmZmZuT8AAAAAAAAAQM3MzMzMzPQ\u002fmpmZmZmZ8T8AAAAAAADwP5qZmZmZmck\u002fAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACamZmZmZm5P5qZmZmZmbk\u002fmpmZmZmZuT+amZmZmZm5P5qZmZmZmck\u002fAAAAAAAAAACamZmZmZnpPwAAAAAAAAAAmpmZmZmZuT8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAmpmZmZmZuT8zMzMzMzPjPwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAmpmZmZmZuT8AAAAAAAAAAAAAAAAAAAAAmpmZmZmZuT+amZmZmZnJP5qZmZmZmbk\u002fAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGZmZmZmZvY\u002fAAAAAAAAAECamZmZmZnxP5qZmZmZmdk\u002fmpmZmZmZuT8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAJqZmZmZmbk\u002fAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACamZmZmZnZPzMzMzMzM9M\u002fAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAmpmZmZmZuT+amZmZmZm5P5qZmZmZmck\u002fmpmZmZmZuT9mZmZmZmb+P2ZmZmZmZhBAmpmZmZmZ8T+amZmZmZm5P2ZmZmZmZuY\u002fmpmZmZmZyT+amZmZmZm5PwAAAAAAAAAA"},"type":"scatter","xaxis":"x","yaxis":"y"},{"line":{"color":"#E56353","width":2},"mode":"lines","name":"PM2.5 (µg\u002fm³)","showlegend":true,"x":["2026-09-03 00:00:00","2026-09-03 01:00:00","2026-09-03 02:00:00","2026-09-03 03:00:00","2026-09-03 04:00:00","2026-09-03 05:00:00","2026-09-03 06:00:00","2026-09-03 07:00:00","2026-09-03 08:00:00","2026-09-03 09:00:00","2026-09-03 10:00:00","2026-09-03 11:00:00","2026-09-03 12:00:00","2026-09-03 13:00:00","2026-09-03 14:00:00","2026-09-03 15:00:00","2026-09-03 16:00:00","2026-09-03 17:00:00","2026-09-03 18:00:00","2026-09-03 19:00:00","2026-09-03 20:00:00","2026-09-03 21:00:00","2026-09-03 22:00:00","2026-09-03 23:00:00","2026-09-04 00:00:00","2026-09-04 01:00:00","2026-09-04 02:00:00","2026-09-04 03:00:00","2026-09-04 04:00:00","2026-09-04 05:00:00","2026-09-04 06:00:00","2026-09-04 07:00:00","2026-09-04 08:00:00","2026-09-04 09:00:00","2026-09-04 10:00:00","2026-09-04 11:00:00","2026-09-04 12:00:00","2026-09-04 13:00:00","2026-09-04 14:00:00","2026-09-04 15:00:00","2026-09-04 16:00:00","2026-09-04 17:00:00","2026-09-04 18:00:00","2026-09-04 19:00:00","2026-09-04 20:00:00","2026-09-04 21:00:00","2026-09-04 22:00:00","2026-09-04 23:00:00","2026-09-05 00:00:00","2026-09-05 01:00:00","2026-09-05 02:00:00","2026-09-05 03:00:00","2026-09-05 04:00:00","2026-09-05 05:00:00","2026-09-05 06:00:00","2026-09-05 07:00:00","2026-09-05 08:00:00","2026-09-05 09:00:00","2026-09-05 10:00:00","2026-09-05 11:00:00","2026-09-05 12:00:00","2026-09-05 13:00:00","2026-09-05 14:00:00","2026-09-05 15:00:00","2026-09-05 16:00:00","2026-09-05 17:00:00","2026-09-05 18:00:00","2026-09-05 19:00:00","2026-09-05 20:00:00","2026-09-05 21:00:00","2026-09-05 22:00:00","2026-09-05 23:00:00","2026-09-06 00:00:00","2026-09-06 01:00:00","2026-09-06 02:00:00","2026-09-06 03:00:00","2026-09-06 04:00:00","2026-09-06 05:00:00","2026-09-06 06:00:00","2026-09-06 07:00:00","2026-09-06 08:00:00","2026-09-06 09:00:00","2026-09-06 10:00:00","2026-09-06 11:00:00","2026-09-06 12:00:00","2026-09-06 13:00:00","2026-09-06 14:00:00","2026-09-06 15:00:00","2026-09-06 16:00:00","2026-09-06 17:00:00","2026-09-06 18:00:00","2026-09-06 19:00:00","2026-09-06 20:00:00","2026-09-06 21:00:00","2026-09-06 22:00:00","2026-09-06 23:00:00","2026-09-07 00:00:00","2026-09-07 01:00:00","2026-09-07 02:00:00","2026-09-07 03:00:00","2026-09-07 04:00:00","2026-09-07 05:00:00","2026-09-07 06:00:00","2026-09-07 07:00:00","2026-09-07 08:00:00","2026-09-07 09:00:00","2026-09-07 10:00:00","2026-09-07 11:00:00","2026-09-07 12:00:00","2026-09-07 13:00:00","2026-09-07 14:00:00","2026-09-07 15:00:00","2026-09-07 16:00:00","2026-09-07 17:00:00","2026-09-07 18:00:00","2026-09-07 19:00:00","2026-09-07 20:00:00","2026-09-07 21:00:00","2026-09-07 22:00:00","2026-09-07 23:00:00","2026-09-08 00:00:00","2026-09-08 01:00:00","2026-09-08 02:00:00","2026-09-08 03:00:00","2026-09-08 04:00:00","2026-09-08 05:00:00","2026-09-08 06:00:00","2026-09-08 07:00:00","2026-09-08 08:00:00","2026-09-08 09:00:00","2026-09-08 10:00:00","2026-09-08 11:00:00","2026-09-08 12:00:00","2026-09-08 13:00:00","2026-09-08 14:00:00","2026-09-08 15:00:00","2026-09-08 16:00:00","2026-09-08 17:00:00","2026-09-08 18:00:00","2026-09-08 19:00:00","2026-09-08 20:00:00","2026-09-08 21:00:00","2026-09-08 22:00:00","2026-09-08 23:00:00","2026-09-09 00:00:00","2026-09-09 01:00:00","2026-09-09 02:00:00","2026-09-09 03:00:00","2026-09-09 04:00:00","2026-09-09 05:00:00","2026-09-09 06:00:00","2026-09-09 07:00:00","2026-09-09 08:00:00","2026-09-09 09:00:00","2026-09-09 10:00:00","2026-09-09 11:00:00","2026-09-09 12:00:00","2026-09-09 13:00:00","2026-09-09 14:00:00","2026-09-09 15:00:00","2026-09-09 16:00:00","2026-09-09 17:00:00","2026-09-09 18:00:00","2026-09-09 19:00:00","2026-09-09 20:00:00","2026-09-09 21:00:00","2026-09-09 22:00:00","2026-09-09 23:00:00","2026-09-10 00:00:00","2026-09-10 01:00:00","2026-09-10 02:00:00","2026-09-10 03:00:00","2026-09-10 04:00:00","2026-09-10 05:00:00","2026-09-10 06:00:00","2026-09-10 07:00:00","2026-09-10 08:00:00","2026-09-10 09:00:00","2026-09-10 10:00:00","2026-09-10 11:00:00","2026-09-10 12:00:00","2026-09-10 13:00:00","2026-09-10 14:00:00","2026-09-10 15:00:00","2026-09-10 16:00:00","2026-09-10 17:00:00","2026-09-10 18:00:00","2026-09-10 19:00:00","2026-09-10 20:00:00","2026-09-10 21:00:00","2026-09-10 22:00:00","2026-09-10 23:00:00","2026-09-11 00:00:00","2026-09-11 01:00:00","2026-09-11 02:00:00","2026-09-11 03:00:00","2026-09-11 04:00:00","2026-09-11 05:00:00","2026-09-11 06:00:00","2026-09-11 07:00:00","2026-09-11 08:00:00","2026-09-11 09:00:00","2026-09-11 10:00:00","2026-09-11 11:00:00","2026-09-11 12:00:00","2026-09-11 13:00:00","2026-09-11 14:00:00","2026-09-11 15:00:00","2026-09-11 16:00:00","2026-09-11 17:00:00","2026-09-11 18:00:00","2026-09-11 19:00:00","2026-09-11 20:00:00","2026-09-11 21:00:00","2026-09-11 22:00:00","2026-09-11 23:00:00","2026-09-12 00:00:00","2026-09-12 01:00:00","2026-09-12 02:00:00","2026-09-12 03:00:00","2026-09-12 04:00:00","2026-09-12 05:00:00","2026-09-12 06:00:00","2026-09-12 07:00:00","2026-09-12 08:00:00","2026-09-12 09:00:00","2026-09-12 10:00:00","2026-09-12 11:00:00","2026-09-12 12:00:00","2026-09-12 13:00:00","2026-09-12 14:00:00","2026-09-12 15:00:00","2026-09-12 16:00:00","2026-09-12 17:00:00","2026-09-12 18:00:00","2026-09-12 19:00:00","2026-09-12 20:00:00","2026-09-12 21:00:00","2026-09-12 22:00:00","2026-09-12 23:00:00","2026-09-13 00:00:00","2026-09-13 01:00:00","2026-09-13 02:00:00","2026-09-13 03:00:00","2026-09-13 04:00:00","2026-09-13 05:00:00","2026-09-13 06:00:00","2026-09-13 07:00:00","2026-09-13 08:00:00","2026-09-13 09:00:00","2026-09-13 10:00:00","2026-09-13 11:00:00","2026-09-13 12:00:00","2026-09-13 13:00:00","2026-09-13 14:00:00","2026-09-13 15:00:00","2026-09-13 16:00:00","2026-09-13 17:00:00","2026-09-13 18:00:00","2026-09-13 19:00:00","2026-09-13 20:00:00","2026-09-13 21:00:00","2026-09-13 22:00:00","2026-09-13 23:00:00","2026-09-14 00:00:00","2026-09-14 01:00:00","2026-09-14 02:00:00","2026-09-14 03:00:00","2026-09-14 04:00:00","2026-09-14 05:00:00","2026-09-14 06:00:00","2026-09-14 07:00:00","2026-09-14 08:00:00","2026-09-14 09:00:00","2026-09-14 10:00:00","2026-09-14 11:00:00","2026-09-14 12:00:00","2026-09-14 13:00:00","2026-09-14 14:00:00","2026-09-14 15:00:00","2026-09-14 16:00:00","2026-09-14 17:00:00","2026-09-14 18:00:00","2026-09-14 19:00:00","2026-09-14 20:00:00","2026-09-14 21:00:00","2026-09-14 22:00:00","2026-09-14 23:00:00","2026-09-15 00:00:00","2026-09-15 01:00:00","2026-09-15 02:00:00","2026-09-15 03:00:00","2026-09-15 04:00:00","2026-09-15 05:00:00","2026-09-15 06:00:00","2026-09-15 07:00:00","2026-09-15 08:00:00","2026-09-15 09:00:00","2026-09-15 10:00:00","2026-09-15 11:00:00","2026-09-15 12:00:00","2026-09-15 13:00:00","2026-09-15 14:00:00","2026-09-15 15:00:00","2026-09-15 16:00:00","2026-09-15 17:00:00","2026-09-15 18:00:00","2026-09-15 19:00:00","2026-09-15 20:00:00","2026-09-15 21:00:00","2026-09-15 22:00:00","2026-09-15 23:00:00","2026-09-16 00:00:00","2026-09-16 01:00:00","2026-09-16 02:00:00","2026-09-16 03:00:00","2026-09-16 04:00:00","2026-09-16 05:00:00","2026-09-16 06:00:00","2026-09-16 07:00:00","2026-09-16 08:00:00","2026-09-16 09:00:00","2026-09-16 10:00:00","2026-09-16 11:00:00","2026-09-16 12:00:00","2026-09-16 13:00:00","2026-09-16 14:00:00","2026-09-16 15:00:00","2026-09-16 16:00:00","2026-09-16 17:00:00","2026-09-16 18:00:00","2026-09-16 19:00:00","2026-09-16 20:00:00","2026-09-16 21:00:00","2026-09-16 22:00:00","2026-09-16 23:00:00","2026-09-17 00:00:00","2026-09-17 01:00:00","2026-09-17 02:00:00","2026-09-17 03:00:00","2026-09-17 04:00:00","2026-09-17 05:00:00","2026-09-17 06:00:00","2026-09-17 07:00:00","2026-09-17 08:00:00","2026-09-17 09:00:00","2026-09-17 10:00:00","2026-09-17 11:00:00","2026-09-17 12:00:00","2026-09-17 13:00:00","2026-09-17 14:00:00","2026-09-17 15:00:00","2026-09-17 16:00:00","2026-09-17 17:00:00","2026-09-17 18:00:00","2026-09-17 19:00:00","2026-09-17 20:00:00","2026-09-17 21:00:00","2026-09-17 22:00:00","2026-09-17 23:00:00","2026-09-18 00:00:00","2026-09-18 01:00:00","2026-09-18 02:00:00","2026-09-18 03:00:00","2026-09-18 04:00:00","2026-09-18 05:00:00","2026-09-18 06:00:00","2026-09-18 07:00:00","2026-09-18 08:00:00","2026-09-18 09:00:00","2026-09-18 10:00:00","2026-09-18 11:00:00","2026-09-18 12:00:00","2026-09-18 13:00:00","2026-09-18 14:00:00","2026-09-18 15:00:00","2026-09-18 16:00:00","2026-09-18 17:00:00","2026-09-18 18:00:00","2026-09-18 19:00:00","2026-09-18 20:00:00","2026-09-18 21:00:00","2026-09-18 22:00:00","2026-09-18 23:00:00","2026-09-19 00:00:00","2026-09-19 01:00:00","2026-09-19 02:00:00","2026-09-19 03:00:00","2026-09-19 04:00:00","2026-09-19 05:00:00","2026-09-19 06:00:00","2026-09-19 07:00:00","2026-09-19 08:00:00","2026-09-19 09:00:00","2026-09-19 10:00:00","2026-09-19 11:00:00","2026-09-19 12:00:00","2026-09-19 13:00:00","2026-09-19 14:00:00","2026-09-19 15:00:00","2026-09-19 16:00:00","2026-09-19 17:00:00","2026-09-19 18:00:00","2026-09-19 19:00:00","2026-09-19 20:00:00","2026-09-19 21:00:00","2026-09-19 22:00:00","2026-09-19 23:00:00","2026-09-20 00:00:00","2026-09-20 01:00:00","2026-09-20 02:00:00","2026-09-20 03:00:00","2026-09-20 04:00:00","2026-09-20 05:00:00","2026-09-20 06:00:00","2026-09-20 07:00:00","2026-09-20 08:00:00","2026-09-20 09:00:00","2026-09-20 10:00:00","2026-09-20 11:00:00","2026-09-20 12:00:00","2026-09-20 13:00:00","2026-09-20 14:00:00","2026-09-20 15:00:00","2026-09-20 16:00:00","2026-09-20 17:00:00","2026-09-20 18:00:00","2026-09-20 19:00:00","2026-09-20 20:00:00","2026-09-20 21:00:00","2026-09-20 22:00:00","2026-09-20 23:00:00","2026-09-21 00:00:00","2026-09-21 01:00:00","2026-09-21 02:00:00","2026-09-21 03:00:00","2026-09-21 04:00:00","2026-09-21 05:00:00","2026-09-21 06:00:00","2026-09-21 07:00:00","2026-09-21 08:00:00","2026-09-21 09:00:00","2026-09-21 10:00:00","2026-09-21 11:00:00","2026-09-21 12:00:00","2026-09-21 13:00:00","2026-09-21 14:00:00","2026-09-21 15:00:00","2026-09-21 16:00:00","2026-09-21 17:00:00","2026-09-21 18:00:00","2026-09-21 19:00:00","2026-09-21 20:00:00","2026-09-21 21:00:00","2026-09-21 22:00:00","2026-09-21 23:00:00","2026-09-22 00:00:00","2026-09-22 01:00:00","2026-09-22 02:00:00","2026-09-22 03:00:00","2026-09-22 04:00:00","2026-09-22 05:00:00","2026-09-22 06:00:00","2026-09-22 07:00:00","2026-09-22 08:00:00","2026-09-22 09:00:00","2026-09-22 10:00:00","2026-09-22 11:00:00","2026-09-22 12:00:00","2026-09-22 13:00:00","2026-09-22 14:00:00","2026-09-22 15:00:00","2026-09-22 16:00:00","2026-09-22 17:00:00","2026-09-22 18:00:00","2026-09-22 19:00:00","2026-09-22 20:00:00","2026-09-22 21:00:00","2026-09-22 22:00:00","2026-09-22 23:00:00","2026-09-23 00:00:00","2026-09-23 01:00:00","2026-09-23 02:00:00","2026-09-23 03:00:00","2026-09-23 04:00:00","2026-09-23 05:00:00","2026-09-23 06:00:00","2026-09-23 07:00:00","2026-09-23 08:00:00","2026-09-23 09:00:00","2026-09-23 10:00:00","2026-09-23 11:00:00","2026-09-23 12:00:00","2026-09-23 13:00:00","2026-09-23 14:00:00","2026-09-23 15:00:00","2026-09-23 16:00:00","2026-09-23 17:00:00","2026-09-23 18:00:00","2026-09-23 19:00:00","2026-09-23 20:00:00","2026-09-23 21:00:00","2026-09-23 22:00:00","2026-09-23 23:00:00","2026-09-24 00:00:00","2026-09-24 01:00:00","2026-09-24 02:00:00","2026-09-24 03:00:00","2026-09-24 04:00:00","2026-09-24 05:00:00","2026-09-24 06:00:00","2026-09-24 07:00:00","2026-09-24 08:00:00","2026-09-24 09:00:00","2026-09-24 10:00:00","2026-09-24 11:00:00","2026-09-24 12:00:00","2026-09-24 13:00:00","2026-09-24 14:00:00","2026-09-24 15:00:00","2026-09-24 16:00:00","2026-09-24 17:00:00","2026-09-24 18:00:00","2026-09-24 19:00:00","2026-09-24 20:00:00","2026-09-24 21:00:00","2026-09-24 22:00:00","2026-09-24 23:00:00","2026-09-25 00:00:00","2026-09-25 01:00:00","2026-09-25 02:00:00","2026-09-25 03:00:00","2026-09-25 04:00:00","2026-09-25 05:00:00","2026-09-25 06:00:00","2026-09-25 07:00:00","2026-09-25 08:00:00","2026-09-25 09:00:00","2026-09-25 10:00:00","2026-09-25 11:00:00","2026-09-25 12:00:00","2026-09-25 13:00:00","2026-09-25 14:00:00","2026-09-25 15:00:00","2026-09-25 16:00:00","2026-09-25 17:00:00","2026-09-25 18:00:00","2026-09-25 19:00:00","2026-09-25 20:00:00","2026-09-25 21:00:00","2026-09-25 22:00:00","2026-09-25 23:00:00","2026-09-26 00:00:00","2026-09-26 01:00:00","2026-09-26 02:00:00","2026-09-26 03:00:00","2026-09-26 04:00:00","2026-09-26 05:00:00","2026-09-26 06:00:00","2026-09-26 07:00:00","2026-09-26 08:00:00","2026-09-26 09:00:00","2026-09-26 10:00:00","2026-09-26 11:00:00","2026-09-26 12:00:00","2026-09-26 13:00:00","2026-09-26 14:00:00","2026-09-26 15:00:00","2026-09-26 16:00:00","2026-09-26 17:00:00","2026-09-26 18:00:00","2026-09-26 19:00:00","2026-09-26 20:00:00","2026-09-26 21:00:00","2026-09-26 22:00:00","2026-09-26 23:00:00","2026-09-27 00:00:00","2026-09-27 01:00:00","2026-09-27 02:00:00","2026-09-27 03:00:00","2026-09-27 04:00:00","2026-09-27 05:00:00","2026-09-27 06:00:00","2026-09-27 07:00:00","2026-09-27 08:00:00","2026-09-27 09:00:00","2026-09-27 10:00:00","2026-09-27 11:00:00","2026-09-27 12:00:00","2026-09-27 13:00:00","2026-09-27 14:00:00","2026-09-27 15:00:00","2026-09-27 16:00:00","2026-09-27 17:00:00","2026-09-27 18:00:00","2026-09-27 19:00:00","2026-09-27 20:00:00","2026-09-27 21:00:00","2026-09-27 22:00:00","2026-09-27 23:00:00","2026-09-28 00:00:00","2026-09-28 01:00:00","2026-09-28 02:00:00","2026-09-28 03:00:00","2026-09-28 04:00:00","2026-09-28 05:00:00","2026-09-28 06:00:00","2026-09-28 07:00:00","2026-09-28 08:00:00","2026-09-28 09:00:00","2026-09-28 10:00:00","2026-09-28 11:00:00","2026-09-28 12:00:00","2026-09-28 13:00:00","2026-09-28 14:00:00","2026-09-28 15:00:00","2026-09-28 16:00:00","2026-09-28 17:00:00","2026-09-28 18:00:00","2026-09-28 19:00:00","2026-09-28 20:00:00","2026-09-28 21:00:00","2026-09-28 22:00:00","2026-09-28 23:00:00","2026-09-29 00:00:00","2026-09-29 01:00:00","2026-09-29 02:00:00","2026-09-29 03:00:00","2026-09-29 04:00:00","2026-09-29 05:00:00","2026-09-29 06:00:00","2026-09-29 07:00:00","2026-09-29 08:00:00","2026-09-29 09:00:00","2026-09-29 10:00:00","2026-09-29 11:00:00","2026-09-29 12:00:00","2026-09-29 13:00:00","2026-09-29 14:00:00","2026-09-29 15:00:00","2026-09-29 16:00:00","2026-09-29 17:00:00","2026-09-29 18:00:00","2026-09-29 19:00:00","2026-09-29 20:00:00","2026-09-29 21:00:00","2026-09-29 22:00:00","2026-09-29 23:00:00","2026-09-30 00:00:00","2026-09-30 01:00:00","2026-09-30 02:00:00","2026-09-30 03:00:00","2026-09-30 04:00:00","2026-09-30 05:00:00","2026-09-30 06:00:00","2026-09-30 07:00:00","2026-09-30 08:00:00","2026-09-30 09:00:00","2026-09-30 10:00:00","2026-09-30 11:00:00","2026-09-30 12:00:00","2026-09-30 13:00:00","2026-09-30 14:00:00","2026-09-30 15:00:00","2026-09-30 16:00:00","2026-09-30 17:00:00","2026-09-30 18:00:00","2026-09-30 19:00:00","2026-09-30 20:00:00","2026-09-30 21:00:00","2026-09-30 22:00:00","2026-09-30 23:00:00","2026-10-01 00:00:00","2026-10-01 01:00:00","2026-10-01 02:00:00","2026-10-01 03:00:00","2026-10-01 04:00:00","2026-10-01 05:00:00","2026-10-01 06:00:00","2026-10-01 07:00:00","2026-10-01 08:00:00","2026-10-01 09:00:00","2026-10-01 10:00:00","2026-10-01 11:00:00","2026-10-01 12:00:00","2026-10-01 13:00:00","2026-10-01 14:00:00","2026-10-01 15:00:00","2026-10-01 16:00:00","2026-10-01 17:00:00","2026-10-01 18:00:00","2026-10-01 19:00:00","2026-10-01 20:00:00","2026-10-01 21:00:00","2026-10-01 22:00:00","2026-10-01 23:00:00","2026-10-02 00:00:00","2026-10-02 01:00:00","2026-10-02 02:00:00","2026-10-02 03:00:00","2026-10-02 04:00:00","2026-10-02 05:00:00","2026-10-02 06:00:00","2026-10-02 07:00:00","2026-10-02 08:00:00","2026-10-02 09:00:00","2026-10-02 10:00:00","2026-10-02 11:00:00","2026-10-02 12:00:00","2026-10-02 13:00:00","2026-10-02 14:00:00","2026-10-02 15:00:00","2026-10-02 16:00:00","2026-10-02 17:00:00","2026-10-02 18:00:00","2026-10-02 19:00:00","2026-10-02 20:00:00","2026-10-02 21:00:00","2026-10-02 22:00:00","2026-10-02 23:00:00"],"y":{"dtype":"f8","bdata":"mpmZmZmZHUAzMzMzMzMbQAAAAAAAABpAAAAAAAAAGkAAAAAAAAAaQAAAAAAAABpAzczMzMzMGkDNzMzMzMwcQGZmZmZmZhxAZmZmZmZmHEAAAAAAAAAcQJqZmZmZmRtAMzMzMzMzG0DNzMzMzMwaQDMzMzMzMxtAAAAAAAAAHEAAAAAAAAAeQM3MzMzMzCFAAAAAAAAAJEAzMzMzMzMoQDMzMzMzMyhAmpmZmZmZJUAAAAAAAAAkQGZmZmZmZiJAMzMzMzMzIEAzMzMzMzMdQDMzMzMzMxtAZmZmZmZmGkAzMzMzMzMZQM3MzMzMzBZAMzMzMzMzFUCamZmZmZkRQJqZmZmZmQ1AmpmZmZmZDUAzMzMzMzMRQJqZmZmZmRNAAAAAAAAAFkAAAAAAAAAYQAAAAAAAABpAMzMzMzMzH0AzMzMzMzMfQGZmZmZmZiFAzczMzMzMJEBmZmZmZmYqQJqZmZmZmS9AMzMzMzOzMEDNzMzMzMwvQGZmZmZmZixAZmZmZmZmJ0AAAAAAAAAkQAAAAAAAACJAzczMzMzMIEAzMzMzMzMfQJqZmZmZmR1AMzMzMzMzG0DNzMzMzMweQDMzMzMzMx9AzczMzMzMHkBmZmZmZmYcQJqZmZmZmRlAAAAAAAAAGEAAAAAAAAAYQJqZmZmZmRdAZmZmZmZmIUDNzMzMzMwaQDMzMzMzMyFAAAAAAAAAJEDNzMzMzMwlQM3MzMzMzChAAAAAAAAAKECamZmZmZkoQM3MzMzMzChAzczMzMzMJkDNzMzMzMwlQJqZmZmZmSVAMzMzMzMzJUCamZmZmZkjQDMzMzMzMyNAmpmZmZmZI0DNzMzMzMwlQAAAAAAAACZAZmZmZmZmJEAzMzMzMzMiQJqZmZmZmR9AZmZmZmZmGkCamZmZmZkVQAAAAAAAABJAZmZmZmZmEkCamZmZmZkTQGZmZmZmZhRAMzMzMzMzF0DNzMzMzMwYQGZmZmZmZhpAmpmZmZmZG0CamZmZmZkdQAAAAAAAAB5AAAAAAAAAHEAzMzMzMzMbQJqZmZmZmRtAmpmZmZmZG0AzMzMzMzMZQAAAAAAAABhAZmZmZmZmGEAAAAAAAAAaQJqZmZmZmRdAmpmZmZmZE0BmZmZmZmYSQAAAAAAAABJAmpmZmZmZEUAAAAAAAAASQAAAAAAAABJAAAAAAAAAFECamZmZmZkXQM3MzMzMzBpAMzMzMzMzIUAzMzMzMzMkQAAAAAAAACZAzczMzMzMJUCamZmZmZkkQGZmZmZmZiNAzczMzMzMIUDNzMzMzMwgQGZmZmZmZiBAMzMzMzMzIEDNzMzMzMweQJqZmZmZmR9AAAAAAAAAIkDNzMzMzMwWQGZmZmZmZhJAZmZmZmZmDkBmZmZmZmYKQAAAAAAAAAhAMzMzMzMzB0CamZmZmZkFQJqZmZmZmQVAZmZmZmZmCkAAAAAAAAAMQGZmZmZmZhBAzczMzMzMFEAzMzMzMzMgQAAAAAAAACFAmpmZmZmZIECamZmZmZkgQJqZmZmZmR1AAAAAAAAAGEDNzMzMzMwUQDMzMzMzMxNAAAAAAAAAEkAAAAAAAAASQDMzMzMzMxNAAAAAAAAAGEDNzMzMzMwWQGZmZmZmZhhAmpmZmZmZF0DNzMzMzMwUQDMzMzMzMxNAmpmZmZmZEUDNzMzMzMwQQM3MzMzMzBBAAAAAAAAAEkCamZmZmZkTQAAAAAAAABhAmpmZmZmZIUBmZmZmZmYzQGZmZmZmZjNAmpmZmZmZMkCamZmZmRkyQAAAAAAAgDFAAAAAAACAMEAAAAAAAIAwQAAAAAAAAC5AMzMzMzMzKEBmZmZmZmYlQJqZmZmZmSJAmpmZmZmZIEAzMzMzMzMnQAAAAAAAACJAMzMzMzMzGUAAAAAAAAAUQJqZmZmZmRFAzczMzMzMDEAAAAAAAAAMQAAAAAAAABBAAAAAAAAAEkCamZmZmZkTQGZmZmZmZhZAAAAAAAAAHECamZmZmZksQJqZmZmZGTNAAAAAAAAAM0AzMzMzMzMzQAAAAAAAADRAMzMzMzMzMkBmZmZmZmYwQDMzMzMzMy1AzczMzMzMK0CamZmZmZkqQAAAAAAAACpAAAAAAAAAK0CamZmZmZkpQAAAAAAAACpAZmZmZmZmKUAAAAAAAAAoQJqZmZmZmSZAzczMzMzMJkBmZmZmZmYmQGZmZmZmZi5AZmZmZmZmJ0BmZmZmZmYlQDMzMzMzMyZAAAAAAAAAM0DNzMzMzMw9QGZmZmZmZjhAmpmZmZkZOUDNzMzMzEw6QGZmZmZmZjhAAAAAAACANUDNzMzMzEwzQDMzMzMzMzJAzczMzMzMMEDNzMzMzMwtQJqZmZmZmSlAAAAAAAAAJECamZmZmZkrQM3MzMzMzCtAMzMzMzMzLEDNzMzMzMwrQDMzMzMzMypAzczMzMzMJ0AAAAAAAAAkQJqZmZmZmSRAAAAAAAAAI0DNzMzMzMwkQJqZmZmZmSJAmpmZmZmZJUCamZmZmZkuQGZmZmZmZi9AzczMzMzML0CamZmZmZkwQM3MzMzMzDBAzczMzMzMMEDNzMzMzEwwQDMzMzMzMy1AZmZmZmZmK0BmZmZmZmYpQJqZmZmZmSdAmpmZmZmZJ0AzMzMzMzMiQJqZmZmZmSFAzczMzMzMHkAAAAAAAAAcQGZmZmZmZhhAZmZmZmZmEkDNzMzMzMwMQDMzMzMzMwtAzczMzMzMCEDNzMzMzMwIQDMzMzMzMwtAmpmZmZmZEUAzMzMzMzMbQJqZmZmZmSBAzczMzMzMIkDNzMzMzMwkQM3MzMzMzCNAmpmZmZmZIECamZmZmZkfQGZmZmZmZiBAMzMzMzMzGUAzMzMzMzMTQAAAAAAAABJAZmZmZmZmEkCamZmZmZkiQAAAAAAAACJAMzMzMzMzIECamZmZmZkZQGZmZmZmZhRAmpmZmZmZEUAAAAAAAAASQGZmZmZmZhJAMzMzMzMzE0AAAAAAAAAWQDMzMzMzMyBAAAAAAAAAJEAAAAAAAAAtQM3MzMzMzC5AAAAAAAAAL0BmZmZmZmYuQGZmZmZmZi5AmpmZmZmZLEAzMzMzMzMsQM3MzMzMzCtAzczMzMzMK0AzMzMzMzMsQJqZmZmZmSxAMzMzMzMzLkAAAAAAAIA2QAAAAAAAADNAmpmZmZmZLUAAAAAAAAAqQGZmZmZmZidAzczMzMzMJkAzMzMzMzMnQJqZmZmZmSlAMzMzMzMzK0CamZmZmZksQM3MzMzMzDBAAAAAAACAMkAAAAAAAEBBQJqZmZmZGUJAAAAAAAAAQUAzMzMzM\u002fNBQAAAAAAAwEJAMzMzMzMzQkCamZmZmZlBQGZmZmZmpkFAZmZmZmZmQkBmZmZmZqZDQAAAAAAAAEVAmpmZmZlZRkAAAAAAAEBIQM3MzMzMDENAZmZmZmZmO0BmZmZmZmY2QM3MzMzMzDRAzczMzMxMNUCamZmZmRk2QGZmZmZm5jZAZmZmZmbmN0AzMzMzM7M4QDMzMzMzszlAAAAAAACAOUCamZmZmZk+QAAAAAAAQEBAZmZmZmYmQkDNzMzMzExCQAAAAAAAwEBAMzMzMzOzO0AzMzMzM7M4QAAAAAAAADdAMzMzMzMzNUCamZmZmZkwQJqZmZmZmSdAzczMzMzMJECamZmZmRk0QDMzMzMzMy1AmpmZmZmZIkDNzMzMzMwcQJqZmZmZmRtAAAAAAAAAHEAzMzMzMzMbQJqZmZmZmRlAZmZmZmZmGEAAAAAAAAAWQJqZmZmZmRVAmpmZmZmZG0AzMzMzMzMmQGZmZmZmZi1AMzMzMzMzM0DNzMzMzMwzQGZmZmZmZi9AzczMzMzMKkCamZmZmZkpQDMzMzMzMydAMzMzMzMzJkDNzMzMzMwlQDMzMzMzMyVAzczMzMzMJkAAAAAAAAAnQDMzMzMzMyJAMzMzMzMzG0BmZmZmZmYWQJqZmZmZmRVAMzMzMzMzFUAAAAAAAAASQGZmZmZmZhZAmpmZmZmZGUCamZmZmZkbQAAAAAAAABxAZmZmZmZmHkCamZmZmZkmQM3MzMzMzCtAMzMzMzMzLkCamZmZmZktQGZmZmZmZjBAmpmZmZmZMECamZmZmZkwQJqZmZmZGTBAAAAAAAAAL0BmZmZmZmYtQJqZmZmZmS9AZmZmZmZmMUDNzMzMzMw\u002fQJqZmZmZmTpAZmZmZmbmNECamZmZmZkvQAAAAAAAACxAAAAAAAAAKkCamZmZmZkpQGZmZmZmZilAMzMzMzMzKkBmZmZmZmYqQAAAAAAAACZAzczMzMzMIUAzMzMzMzMoQJqZmZmZmS5AzczMzMzMLEAAAAAAAAAsQGZmZmZmZi9AMzMzMzMzLkBmZmZmZmYuQM3MzMzMzClAZmZmZmZmJUCamZmZmZkjQM3MzMzMzCRAmpmZmZmZJUAzMzMzMzMgQJqZmZmZmR9AMzMzMzMzG0AAAAAAAAAcQAAAAAAAABxAMzMzMzMzGUDNzMzMzMwaQJqZmZmZmRtAMzMzMzMzHUCamZmZmZkdQAAAAAAAAB5AZmZmZmZmIEDNzMzMzMweQGZmZmZmZiNAzczMzMzMJUCamZmZmZknQGZmZmZmZitAAAAAAAAAKEBmZmZmZmYmQAAAAAAAACVAAAAAAAAAJEAAAAAAAAAiQM3MzMzMzCBAzczMzMzMHkAAAAAAAAAYQDMzMzMzMxtAMzMzMzMzG0DNzMzMzMwWQDMzMzMzMw9AZmZmZmZmBkAAAAAAAAAEQDMzMzMzMwdAMzMzMzMzB0CamZmZmZkNQGZmZmZmZg5AZmZmZmZmHEAzMzMzMzMsQJqZmZmZmTBAMzMzMzMzMEDNzMzMzMwuQGZmZmZmZi1AAAAAAAAAKEBmZmZmZmYjQAAAAAAAACFAzczMzMzMHEAAAAAAAAAaQDMzMzMzMxdAzczMzMzMFEBmZmZmZmYnQDMzMzMzMyVAMzMzMzMzI0AAAAAAAAAgQGZmZmZmZhpAMzMzMzMzF0DNzMzMzMwUQGZmZmZmZhJAZmZmZmZmEEAAAAAAAAAQQM3MzMzMzBZAAAAAAAAAHkDNzMzMzMwuQDMzMzMzMytAZmZmZmZmKUAAAAAAAAAoQDMzMzMzMyNAAAAAAAAAHEDNzMzMzMwWQGZmZmZmZhJAAAAAAAAAEEAzMzMzMzMLQDMzMzMzMw9AMzMzMzMzE0DNzMzMzMwIQM3MzMzMzAxAzczMzMzMDEAzMzMzMzMPQGZmZmZmZhJAMzMzMzMzFUAzMzMzMzMXQDMzMzMzMxdAMzMzMzMzE0DNzMzMzMwUQM3MzMzMzBRAMzMzMzMzIUDNzMzMzMwsQAAAAAAAACtAAAAAAAAAKUAAAAAAAAAoQGZmZmZmZihAMzMzMzMzJ0BmZmZmZmYoQAAAAAAAACpAzczMzMzMK0CamZmZmZktQM3MzMzMzCpAAAAAAAAAKUAAAAAAAIAxQDMzMzMzMyxAZmZmZmZmI0BmZmZmZmYWQM3MzMzMzBBAMzMzMzMzEUAzMzMzMzMTQGZmZmZmZhRAmpmZmZmZE0DNzMzMzMwSQDMzMzMzMxVAMzMzMzMzGUDNzMzMzMwcQJqZmZmZmR9AZmZmZmZmHkAzMzMzMzMfQM3MzMzMzB5AZmZmZmZmHEAzMzMzMzMbQAAAAAAAABpAmpmZmZmZGUDNzMzMzMwYQJqZmZmZmRdAzczMzMzMFkAzMzMzMzMRQJqZmZmZmRNAMzMzMzMzFUAAAAAAAAAUQGZmZmZmZhJAZmZmZmZmEEDNzMzMzMwMQM3MzMzMzAxAmpmZmZmZDUBmZmZmZmYQQM3MzMzMzBJAAAAAAAAAHEAAAAAAAAAiQM3MzMzMzCNAmpmZmZmZJUBmZmZmZmYmQM3MzMzMzCNAAAAAAAAAIUCamZmZmZkgQGZmZmZmZiFAmpmZmZmZIkAAAAAAAAAjQM3MzMzMzCJAAAAAAAAAJEAzMzMzMzMgQDMzMzMzMx9AmpmZmZmZH0AzMzMzMzMfQJqZmZmZmR1AzczMzMzMHEAAAAAAAAAeQDMzMzMzMx9AMzMzMzMzHUAzMzMzMzMgQM3MzMzMzCJAAAAAAAAAJUDNzMzMzMwrQM3MzMzMzC5AzczMzMxMMEAAAAAAAIAxQM3MzMzMTDJAZmZmZmZmMkBmZmZmZuYyQM3MzMzMzDNAmpmZmZkZNUAAAAAAAIA2QAAAAAAAADhAzczMzMxMOUDNzMzMzMxCQGZmZmZmZkJAZmZmZmZmQECamZmZmRk8QJqZmZmZmTlAMzMzMzOzOEDNzMzMzMw2QM3MzMzMzDJAAAAAAAAALUCamZmZmZksQM3MzMzMzC5AMzMzMzOzMUAzMzMzM7M2QDMzMzMzMzhAAAAAAAAAOUAzMzMzMzM5QGZmZmZm5jhAzczMzMxMOEAAAAAAAAA4QDMzMzMzszdAmpmZmZmZN0DNzMzMzEw3QDMzMzMzszdAMzMzMzMzOkCamZmZmZkyQDMzMzMzszNAMzMzMzOzMkAAAAAAAAAuQAAAAAAAAChAmpmZmZmZJEAzMzMzMzMiQDMzMzMzMyFAAAAAAAAAIEAzMzMzMzMfQAAAAAAAACFAAAAAAAAAJkAzMzMzMzMsQDMzMzMzMzFAmpmZmZmZMkDNzMzMzMwyQDMzMzMzszFAZmZmZmbmMEBmZmZmZuYwQJqZmZmZGTFAZmZmZmZmMUAAAAAAAAAyQGZmZmZmZjRAMzMzMzOzOUCamZmZmZk2QAAAAAAAgDhAzczMzMzMOkAzMzMzMzM7QDMzMzMzszpAAAAAAAAAO0AzMzMzMzM7QJqZmZmZmTtAzczMzMzMO0AzMzMzMzM7QJqZmZmZGTtAAAAAAAAAOUCamZmZmRlGQGZmZmZmpkVAAAAAAAAAPUBmZmZmZuY4QJqZmZmZmTpAMzMzMzMzO0AAAAAAAIA7QJqZmZmZGTdAzczMzMxMNkBmZmZmZuY2QM3MzMzMzDZAzczMzMzMN0AAAAAAAIAxQM3MzMzMTDJAAAAAAACAMkCamZmZmZkxQJqZmZmZmTBAzczMzMxMMEAzMzMzMzMvQDMzMzMzMy5AMzMzMzMzLECamZmZmZkqQJqZmZmZmSpAMzMzMzMzLUCamZmZmRkxQM3MzMzMzDNAMzMzMzMzNEAzMzMzM7M0QM3MzMzMzDZAMzMzMzMzNkDNzMzMzMw1QGZmZmZmZjdAmpmZmZkZOkAAAAAAAAA7QGZmZmZmZjpAZmZmZmZmO0DNzMzMzEwzQAAAAAAAgDNAzczMzMzMMUDNzMzMzMwvQM3MzMzMzC1AmpmZmZmZLUBmZmZmZmYtQM3MzMzMzCxAmpmZmZmZLkCamZmZmZkvQGZmZmZmZjFAAAAAAAAAOUCamZmZmZkvQJqZmZmZmTJAZmZmZmbmMkAAAAAAAAAzQAAAAAAAgDFAzczMzMxMMUBmZmZmZuYxQJqZmZmZmTJAzczMzMzMNEAzMzMzM7M3QM3MzMzMTDpAMzMzMzOzPUAAAAAAAIA6QGZmZmZmZjpAzczMzMxMOkAzMzMzM7M5QAAAAAAAADlAMzMzMzMzOEAAAAAAAAA4QDMzMzMzszdAMzMzMzOzOEAzMzMzM7M4QAAAAAAAgDdAAAAAAAAAN0AAAAAAAIAxQAAAAAAAADNAMzMzMzOzMkAAAAAAAAAyQAAAAAAAgDFA"},"type":"scatter","xaxis":"x2","yaxis":"y2"}],                        {"template":{"data":{"histogram2dcontour":[{"type":"histogram2dcontour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"choropleth":[{"type":"choropleth","colorbar":{"outlinewidth":0,"ticks":""}}],"histogram2d":[{"type":"histogram2d","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"heatmap":[{"type":"heatmap","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"contourcarpet":[{"type":"contourcarpet","colorbar":{"outlinewidth":0,"ticks":""}}],"contour":[{"type":"contour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"surface":[{"type":"surface","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"mesh3d":[{"type":"mesh3d","colorbar":{"outlinewidth":0,"ticks":""}}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"parcoords":[{"type":"parcoords","line":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolargl":[{"type":"scatterpolargl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"scattergeo":[{"type":"scattergeo","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolar":[{"type":"scatterpolar","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"scattergl":[{"type":"scattergl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatter3d":[{"type":"scatter3d","line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattermap":[{"type":"scattermap","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattermapbox":[{"type":"scattermapbox","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterternary":[{"type":"scatterternary","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattercarpet":[{"type":"scattercarpet","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"type":"carpet"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}],"barpolar":[{"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"pie":[{"automargin":true,"type":"pie"}]},"layout":{"autotypenumbers":"strict","colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"hovermode":"closest","hoverlabel":{"align":"left"},"paper_bgcolor":"white","plot_bgcolor":"#E5ECF6","polar":{"bgcolor":"#E5ECF6","angularaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"radialaxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"ternary":{"bgcolor":"#E5ECF6","aaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"baxis":{"gridcolor":"white","linecolor":"white","ticks":""},"caxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]]},"xaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"yaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"scene":{"xaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"yaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"zaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"geo":{"bgcolor":"white","landcolor":"#E5ECF6","subunitcolor":"white","showland":true,"showlakes":true,"lakecolor":"white"},"title":{"x":0.05},"mapbox":{"style":"light"},"margin":{"b":0,"l":0,"r":0,"t":30}}},"xaxis":{"anchor":"y","domain":[0.0,0.45],"title":{"text":"Day"},"showgrid":true,"gridwidth":1,"gridcolor":"lightgray"},"yaxis":{"anchor":"x","domain":[0.0,1.0],"title":{"text":"\u003cb\u003ePrecipitation\u003c\u002fb\u003e (mm)"},"color":"#5D9CEC","showgrid":false},"xaxis2":{"anchor":"y2","domain":[0.55,1.0],"title":{"text":"Day"},"showgrid":true,"gridwidth":1,"gridcolor":"lightgray"},"yaxis2":{"anchor":"x2","domain":[0.0,1.0],"title":{"text":"\u003cb\u003ePM2.5\u003c\u002fb\u003e (µg\u002fm³)"},"color":"#E56353","showgrid":false},"margin":{"l":20,"r":20,"t":60,"b":20},"title":{"text":"PM2.5 and Precipitation in Phnom Penh (Past 30 Days)\u003cbr\u003eSource: \u003ca href='https:\u002f\u002fopen-meteo.com'\u003eOpen-Mete API\u003c\u002fa\u003e"},"width":950,"height":210},                        {"responsive": true}                    ).then(function(){
+                            
+var gd = document.getElementById('16cc2698-74bb-427a-b0ba-21e884aa263b');
+var x = new MutationObserver(function (mutations, observer) {{
+        var display = window.getComputedStyle(gd).display;
+        if (!display || display === 'none') {{
+            console.log([gd, 'removed!']);
+            Plotly.purge(gd);
+            observer.disconnect();
+        }}
+}});
+
+// Listen for the removal of the full notebook cells
+var notebookContainer = gd.closest('#notebook-container');
+if (notebookContainer) {{
+    x.observe(notebookContainer, {childList: true});
+}}
+
+// Listen for the clearing of the current output cell
+var outputEl = gd.closest('.output');
+if (outputEl) {{
+    x.observe(outputEl, {childList: true});
+}}
+
+                        })                };            </script>        </div>
+</div>
+</div>
+</div>
+<div class="up3">
+<div id="ec1c19a9" class="cell" data-execution_count="18">
+<div class="cell-output cell-output-display">
+<div>            <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/MathJax.js?config=TeX-AMS-MML_SVG"></script><script type="text/javascript">if (window.MathJax && window.MathJax.Hub && window.MathJax.Hub.Config) {window.MathJax.Hub.Config({SVG: {font: "STIX-Web"}});}</script>                <script type="text/javascript">window.PlotlyConfig = {MathJaxConfig: 'local'};</script>
+        <script charset="utf-8" src="https://cdn.plot.ly/plotly-3.1.1.min.js" integrity="sha256-HUEFyfiTnZJxCxur99FjbKYTvKSzwDaD3/x5TqHpFu4=" crossorigin="anonymous"></script>                <div id="3334be3c-12d4-4611-9274-4eb5632ba12b" class="plotly-graph-div" style="height:400px; width:900px;"></div>            <script type="text/javascript">                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("3334be3c-12d4-4611-9274-4eb5632ba12b")) {                    Plotly.newPlot(                        "3334be3c-12d4-4611-9274-4eb5632ba12b",                        [{"line":{"color":"#2E6FDB","width":2.5},"mode":"lines","name":"Original","x":{"dtype":"i1","bdata":"AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8gISIjJCUmJygpKissLS4vMDEyMzQ1Njc4OTo7"},"y":{"dtype":"f8","bdata":"AAAAAAAAAAAAAAAAAAAAAGv8BBF8gNM\u002fqU+t7c1t678E3fqi9obCP4jCasaLjfQ\u002ful1mqF+U879k4r3Azl8DwDtagHTYqO6\u002f7OXmN8oQxb+mDad9ZgDGPwGV7gnRaua\u002fIO7I0p0U2j9Tr\u002feVJrjzP9S4KT023eU\u002fVOnF+OWt8j86e1Jy89DuP5MbS58XN+S\u002fQHZxU94l079EJ6f5Ml3uvxWGEVdAh9k\u002fwG6BihVX3j\u002f4bm0NwpGUv56C8Gz4ueq\u002fuu9pLT5H5z\u002f+zsI4OwrhP4ARk1aX7tS\u002fIKVlv+yo5r\u002fAbj+ApE\u002fKP1opLXNXcOY\u002fvA7jjYmy6D\u002f+C\u002flsgd\u002flP3YXRW\u002fUjwJA1rKoJjD76D\u002fIH0AYYK3nv5z2Qmfn3ve\u002fYOTgPRlJrb\u002fo5DmZ+Kz4P9Cb63N6g+o\u002fp59k7EHI6b875AApRuf4vxCZIy+HSaW\u002fx4yWzMX28j\u002fw6xV6tkT0P6utsQqHtNC\u002ftvsGCKR8078osBIxuzGJP0LWd8aEUNQ\u002fKTk8YVXu8D8PFRox0WzoP5p2GAbAOOo\u002fRQlkRtMi1T9Igo8AjufOP\u002ffD3V+fquU\u002fTvMG7zT58b\u002f8RFQ7Fybzv9pm3t4TP+u\u002faBaRvXpN6b8Kt9kC3J\u002ffvzOQLsqF+PY\u002f"},"type":"scatter","xaxis":"x","yaxis":"y"},{"line":{"color":"#F28C28","dash":"dot","width":2.5},"mode":"lines","name":"Lagged (k=1)","visible":true,"x":{"dtype":"i1","bdata":"AQIDBAUGBwgJCgsMDQ4PEBESExQVFhcYGRobHB0eHyAhIiMkJSYnKCkqKywtLi8wMTIzNDU2Nzg5Ojs8"},"y":{"dtype":"f8","bdata":"AAAAAAAAAAAAAAAAAAAAAGv8BBF8gNM\u002fqU+t7c1t678E3fqi9obCP4jCasaLjfQ\u002ful1mqF+U879k4r3Azl8DwDtagHTYqO6\u002f7OXmN8oQxb+mDad9ZgDGPwGV7gnRaua\u002fIO7I0p0U2j9Tr\u002feVJrjzP9S4KT023eU\u002fVOnF+OWt8j86e1Jy89DuP5MbS58XN+S\u002fQHZxU94l079EJ6f5Ml3uvxWGEVdAh9k\u002fwG6BihVX3j\u002f4bm0NwpGUv56C8Gz4ueq\u002fuu9pLT5H5z\u002f+zsI4OwrhP4ARk1aX7tS\u002fIKVlv+yo5r\u002fAbj+ApE\u002fKP1opLXNXcOY\u002fvA7jjYmy6D\u002f+C\u002flsgd\u002flP3YXRW\u002fUjwJA1rKoJjD76D\u002fIH0AYYK3nv5z2Qmfn3ve\u002fYOTgPRlJrb\u002fo5DmZ+Kz4P9Cb63N6g+o\u002fp59k7EHI6b875AApRuf4vxCZIy+HSaW\u002fx4yWzMX28j\u002fw6xV6tkT0P6utsQqHtNC\u002ftvsGCKR8078osBIxuzGJP0LWd8aEUNQ\u002fKTk8YVXu8D8PFRox0WzoP5p2GAbAOOo\u002fRQlkRtMi1T9Igo8AjufOP\u002ffD3V+fquU\u002fTvMG7zT58b\u002f8RFQ7Fybzv9pm3t4TP+u\u002faBaRvXpN6b8Kt9kC3J\u002ffvzOQLsqF+PY\u002f"},"type":"scatter","xaxis":"x","yaxis":"y"},{"hoverinfo":"skip","line":{"color":"#2E6FDB","width":2},"mode":"lines","showlegend":false,"visible":true,"x":[1,1,null],"y":[0,0.37433529322733905,null],"type":"scatter","xaxis":"x2","yaxis":"y2"},{"hovertemplate":"lag %{x}\u003cbr\u003e%{y:.3f}\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#2E6FDB","size":9},"mode":"markers","showlegend":false,"visible":true,"x":[1],"y":[0.37433529322733905],"type":"scatter","xaxis":"x2","yaxis":"y2"},{"hoverinfo":"skip","line":{"color":"#F28C28","width":2},"mode":"lines","showlegend":false,"visible":true,"x":[1,1,null],"y":[0,0.37433529322733894,null],"type":"scatter","xaxis":"x3","yaxis":"y3"},{"hovertemplate":"lag %{x}\u003cbr\u003e%{y:.3f}\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#F28C28","size":9},"mode":"markers","showlegend":false,"visible":true,"x":[1],"y":[0.37433529322733894],"type":"scatter","xaxis":"x3","yaxis":"y3"},{"line":{"color":"#F28C28","dash":"dot","width":2.5},"mode":"lines","name":"Lagged (k=2)","visible":false,"x":{"dtype":"i1","bdata":"AgMEBQYHCAkKCwwNDg8QERITFBUWFxgZGhscHR4fICEiIyQlJicoKSorLC0uLzAxMjM0NTY3ODk6Ozw9"},"y":{"dtype":"f8","bdata":"AAAAAAAAAAAAAAAAAAAAAGv8BBF8gNM\u002fqU+t7c1t678E3fqi9obCP4jCasaLjfQ\u002ful1mqF+U879k4r3Azl8DwDtagHTYqO6\u002f7OXmN8oQxb+mDad9ZgDGPwGV7gnRaua\u002fIO7I0p0U2j9Tr\u002feVJrjzP9S4KT023eU\u002fVOnF+OWt8j86e1Jy89DuP5MbS58XN+S\u002fQHZxU94l079EJ6f5Ml3uvxWGEVdAh9k\u002fwG6BihVX3j\u002f4bm0NwpGUv56C8Gz4ueq\u002fuu9pLT5H5z\u002f+zsI4OwrhP4ARk1aX7tS\u002fIKVlv+yo5r\u002fAbj+ApE\u002fKP1opLXNXcOY\u002fvA7jjYmy6D\u002f+C\u002flsgd\u002flP3YXRW\u002fUjwJA1rKoJjD76D\u002fIH0AYYK3nv5z2Qmfn3ve\u002fYOTgPRlJrb\u002fo5DmZ+Kz4P9Cb63N6g+o\u002fp59k7EHI6b875AApRuf4vxCZIy+HSaW\u002fx4yWzMX28j\u002fw6xV6tkT0P6utsQqHtNC\u002ftvsGCKR8078osBIxuzGJP0LWd8aEUNQ\u002fKTk8YVXu8D8PFRox0WzoP5p2GAbAOOo\u002fRQlkRtMi1T9Igo8AjufOP\u002ffD3V+fquU\u002fTvMG7zT58b\u002f8RFQ7Fybzv9pm3t4TP+u\u002faBaRvXpN6b8Kt9kC3J\u002ffvzOQLsqF+PY\u002f"},"type":"scatter","xaxis":"x","yaxis":"y"},{"hoverinfo":"skip","line":{"color":"#2E6FDB","width":2},"mode":"lines","showlegend":false,"visible":false,"x":[1,1,null,2,2,null],"y":[0,0.37433529322733905,null,0,-0.2082984162229698,null],"type":"scatter","xaxis":"x2","yaxis":"y2"},{"hovertemplate":"lag %{x}\u003cbr\u003e%{y:.3f}\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#2E6FDB","size":9},"mode":"markers","showlegend":false,"visible":false,"x":[1,2],"y":[0.37433529322733905,-0.2082984162229698],"type":"scatter","xaxis":"x2","yaxis":"y2"},{"hoverinfo":"skip","line":{"color":"#F28C28","width":2},"mode":"lines","showlegend":false,"visible":false,"x":[1,1,null,2,2,null],"y":[0,0.37433529322733894,null,0,-0.4052055271202238,null],"type":"scatter","xaxis":"x3","yaxis":"y3"},{"hovertemplate":"lag %{x}\u003cbr\u003e%{y:.3f}\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#F28C28","size":9},"mode":"markers","showlegend":false,"visible":false,"x":[1,2],"y":[0.37433529322733894,-0.4052055271202238],"type":"scatter","xaxis":"x3","yaxis":"y3"},{"line":{"color":"#F28C28","dash":"dot","width":2.5},"mode":"lines","name":"Lagged (k=3)","visible":false,"x":{"dtype":"i1","bdata":"AwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8gISIjJCUmJygpKissLS4vMDEyMzQ1Njc4OTo7PD0+"},"y":{"dtype":"f8","bdata":"AAAAAAAAAAAAAAAAAAAAAGv8BBF8gNM\u002fqU+t7c1t678E3fqi9obCP4jCasaLjfQ\u002ful1mqF+U879k4r3Azl8DwDtagHTYqO6\u002f7OXmN8oQxb+mDad9ZgDGPwGV7gnRaua\u002fIO7I0p0U2j9Tr\u002feVJrjzP9S4KT023eU\u002fVOnF+OWt8j86e1Jy89DuP5MbS58XN+S\u002fQHZxU94l079EJ6f5Ml3uvxWGEVdAh9k\u002fwG6BihVX3j\u002f4bm0NwpGUv56C8Gz4ueq\u002fuu9pLT5H5z\u002f+zsI4OwrhP4ARk1aX7tS\u002fIKVlv+yo5r\u002fAbj+ApE\u002fKP1opLXNXcOY\u002fvA7jjYmy6D\u002f+C\u002flsgd\u002flP3YXRW\u002fUjwJA1rKoJjD76D\u002fIH0AYYK3nv5z2Qmfn3ve\u002fYOTgPRlJrb\u002fo5DmZ+Kz4P9Cb63N6g+o\u002fp59k7EHI6b875AApRuf4vxCZIy+HSaW\u002fx4yWzMX28j\u002fw6xV6tkT0P6utsQqHtNC\u002ftvsGCKR8078osBIxuzGJP0LWd8aEUNQ\u002fKTk8YVXu8D8PFRox0WzoP5p2GAbAOOo\u002fRQlkRtMi1T9Igo8AjufOP\u002ffD3V+fquU\u002fTvMG7zT58b\u002f8RFQ7Fybzv9pm3t4TP+u\u002faBaRvXpN6b8Kt9kC3J\u002ffvzOQLsqF+PY\u002f"},"type":"scatter","xaxis":"x","yaxis":"y"},{"hoverinfo":"skip","line":{"color":"#2E6FDB","width":2},"mode":"lines","showlegend":false,"visible":false,"x":[1,1,null,2,2,null,3,3,null],"y":[0,0.37433529322733905,null,0,-0.2082984162229698,null,0,-0.23470799911289209,null],"type":"scatter","xaxis":"x2","yaxis":"y2"},{"hovertemplate":"lag %{x}\u003cbr\u003e%{y:.3f}\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#2E6FDB","size":9},"mode":"markers","showlegend":false,"visible":false,"x":[1,2,3],"y":[0.37433529322733905,-0.2082984162229698,-0.23470799911289209],"type":"scatter","xaxis":"x2","yaxis":"y2"},{"hoverinfo":"skip","line":{"color":"#F28C28","width":2},"mode":"lines","showlegend":false,"visible":false,"x":[1,1,null,2,2,null,3,3,null],"y":[0,0.37433529322733894,null,0,-0.4052055271202238,null,0,0.036933143117268974,null],"type":"scatter","xaxis":"x3","yaxis":"y3"},{"hovertemplate":"lag %{x}\u003cbr\u003e%{y:.3f}\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#F28C28","size":9},"mode":"markers","showlegend":false,"visible":false,"x":[1,2,3],"y":[0.37433529322733894,-0.4052055271202238,0.036933143117268974],"type":"scatter","xaxis":"x3","yaxis":"y3"},{"line":{"color":"#F28C28","dash":"dot","width":2.5},"mode":"lines","name":"Lagged (k=4)","visible":false,"x":{"dtype":"i1","bdata":"BAUGBwgJCgsMDQ4PEBESExQVFhcYGRobHB0eHyAhIiMkJSYnKCkqKywtLi8wMTIzNDU2Nzg5Ojs8PT4\u002f"},"y":{"dtype":"f8","bdata":"AAAAAAAAAAAAAAAAAAAAAGv8BBF8gNM\u002fqU+t7c1t678E3fqi9obCP4jCasaLjfQ\u002ful1mqF+U879k4r3Azl8DwDtagHTYqO6\u002f7OXmN8oQxb+mDad9ZgDGPwGV7gnRaua\u002fIO7I0p0U2j9Tr\u002feVJrjzP9S4KT023eU\u002fVOnF+OWt8j86e1Jy89DuP5MbS58XN+S\u002fQHZxU94l079EJ6f5Ml3uvxWGEVdAh9k\u002fwG6BihVX3j\u002f4bm0NwpGUv56C8Gz4ueq\u002fuu9pLT5H5z\u002f+zsI4OwrhP4ARk1aX7tS\u002fIKVlv+yo5r\u002fAbj+ApE\u002fKP1opLXNXcOY\u002fvA7jjYmy6D\u002f+C\u002flsgd\u002flP3YXRW\u002fUjwJA1rKoJjD76D\u002fIH0AYYK3nv5z2Qmfn3ve\u002fYOTgPRlJrb\u002fo5DmZ+Kz4P9Cb63N6g+o\u002fp59k7EHI6b875AApRuf4vxCZIy+HSaW\u002fx4yWzMX28j\u002fw6xV6tkT0P6utsQqHtNC\u002ftvsGCKR8078osBIxuzGJP0LWd8aEUNQ\u002fKTk8YVXu8D8PFRox0WzoP5p2GAbAOOo\u002fRQlkRtMi1T9Igo8AjufOP\u002ffD3V+fquU\u002fTvMG7zT58b\u002f8RFQ7Fybzv9pm3t4TP+u\u002faBaRvXpN6b8Kt9kC3J\u002ffvzOQLsqF+PY\u002f"},"type":"scatter","xaxis":"x","yaxis":"y"},{"hoverinfo":"skip","line":{"color":"#2E6FDB","width":2},"mode":"lines","showlegend":false,"visible":false,"x":[1,1,null,2,2,null,3,3,null,4,4,null],"y":[0,0.37433529322733905,null,0,-0.2082984162229698,null,0,-0.23470799911289209,null,0,0.005271519804981496,null],"type":"scatter","xaxis":"x2","yaxis":"y2"},{"hovertemplate":"lag %{x}\u003cbr\u003e%{y:.3f}\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#2E6FDB","size":9},"mode":"markers","showlegend":false,"visible":false,"x":[1,2,3,4],"y":[0.37433529322733905,-0.2082984162229698,-0.23470799911289209,0.005271519804981496],"type":"scatter","xaxis":"x2","yaxis":"y2"},{"hoverinfo":"skip","line":{"color":"#F28C28","width":2},"mode":"lines","showlegend":false,"visible":false,"x":[1,1,null,2,2,null,3,3,null,4,4,null],"y":[0,0.37433529322733894,null,0,-0.4052055271202238,null,0,0.036933143117268974,null,0,0.041756369577272,null],"type":"scatter","xaxis":"x3","yaxis":"y3"},{"hovertemplate":"lag %{x}\u003cbr\u003e%{y:.3f}\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#F28C28","size":9},"mode":"markers","showlegend":false,"visible":false,"x":[1,2,3,4],"y":[0.37433529322733894,-0.4052055271202238,0.036933143117268974,0.041756369577272],"type":"scatter","xaxis":"x3","yaxis":"y3"},{"line":{"color":"#F28C28","dash":"dot","width":2.5},"mode":"lines","name":"Lagged (k=5)","visible":false,"x":{"dtype":"i1","bdata":"BQYHCAkKCwwNDg8QERITFBUWFxgZGhscHR4fICEiIyQlJicoKSorLC0uLzAxMjM0NTY3ODk6Ozw9Pj9A"},"y":{"dtype":"f8","bdata":"AAAAAAAAAAAAAAAAAAAAAGv8BBF8gNM\u002fqU+t7c1t678E3fqi9obCP4jCasaLjfQ\u002ful1mqF+U879k4r3Azl8DwDtagHTYqO6\u002f7OXmN8oQxb+mDad9ZgDGPwGV7gnRaua\u002fIO7I0p0U2j9Tr\u002feVJrjzP9S4KT023eU\u002fVOnF+OWt8j86e1Jy89DuP5MbS58XN+S\u002fQHZxU94l079EJ6f5Ml3uvxWGEVdAh9k\u002fwG6BihVX3j\u002f4bm0NwpGUv56C8Gz4ueq\u002fuu9pLT5H5z\u002f+zsI4OwrhP4ARk1aX7tS\u002fIKVlv+yo5r\u002fAbj+ApE\u002fKP1opLXNXcOY\u002fvA7jjYmy6D\u002f+C\u002flsgd\u002flP3YXRW\u002fUjwJA1rKoJjD76D\u002fIH0AYYK3nv5z2Qmfn3ve\u002fYOTgPRlJrb\u002fo5DmZ+Kz4P9Cb63N6g+o\u002fp59k7EHI6b875AApRuf4vxCZIy+HSaW\u002fx4yWzMX28j\u002fw6xV6tkT0P6utsQqHtNC\u002ftvsGCKR8078osBIxuzGJP0LWd8aEUNQ\u002fKTk8YVXu8D8PFRox0WzoP5p2GAbAOOo\u002fRQlkRtMi1T9Igo8AjufOP\u002ffD3V+fquU\u002fTvMG7zT58b\u002f8RFQ7Fybzv9pm3t4TP+u\u002faBaRvXpN6b8Kt9kC3J\u002ffvzOQLsqF+PY\u002f"},"type":"scatter","xaxis":"x","yaxis":"y"},{"hoverinfo":"skip","line":{"color":"#2E6FDB","width":2},"mode":"lines","showlegend":false,"visible":false,"x":[1,1,null,2,2,null,3,3,null,4,4,null,5,5,null],"y":[0,0.37433529322733905,null,0,-0.2082984162229698,null,0,-0.23470799911289209,null,0,0.005271519804981496,null,0,0.06112228426012195,null],"type":"scatter","xaxis":"x2","yaxis":"y2"},{"hovertemplate":"lag %{x}\u003cbr\u003e%{y:.3f}\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#2E6FDB","size":9},"mode":"markers","showlegend":false,"visible":false,"x":[1,2,3,4,5],"y":[0.37433529322733905,-0.2082984162229698,-0.23470799911289209,0.005271519804981496,0.06112228426012195],"type":"scatter","xaxis":"x2","yaxis":"y2"},{"hoverinfo":"skip","line":{"color":"#F28C28","width":2},"mode":"lines","showlegend":false,"visible":false,"x":[1,1,null,2,2,null,3,3,null,4,4,null,5,5,null],"y":[0,0.37433529322733894,null,0,-0.4052055271202238,null,0,0.036933143117268974,null,0,0.041756369577272,null,0,-0.06960307823582909,null],"type":"scatter","xaxis":"x3","yaxis":"y3"},{"hovertemplate":"lag %{x}\u003cbr\u003e%{y:.3f}\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#F28C28","size":9},"mode":"markers","showlegend":false,"visible":false,"x":[1,2,3,4,5],"y":[0.37433529322733894,-0.4052055271202238,0.036933143117268974,0.041756369577272,-0.06960307823582909],"type":"scatter","xaxis":"x3","yaxis":"y3"},{"line":{"color":"#F28C28","dash":"dot","width":2.5},"mode":"lines","name":"Lagged (k=6)","visible":false,"x":{"dtype":"i1","bdata":"BgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8gISIjJCUmJygpKissLS4vMDEyMzQ1Njc4OTo7PD0+P0BB"},"y":{"dtype":"f8","bdata":"AAAAAAAAAAAAAAAAAAAAAGv8BBF8gNM\u002fqU+t7c1t678E3fqi9obCP4jCasaLjfQ\u002ful1mqF+U879k4r3Azl8DwDtagHTYqO6\u002f7OXmN8oQxb+mDad9ZgDGPwGV7gnRaua\u002fIO7I0p0U2j9Tr\u002feVJrjzP9S4KT023eU\u002fVOnF+OWt8j86e1Jy89DuP5MbS58XN+S\u002fQHZxU94l079EJ6f5Ml3uvxWGEVdAh9k\u002fwG6BihVX3j\u002f4bm0NwpGUv56C8Gz4ueq\u002fuu9pLT5H5z\u002f+zsI4OwrhP4ARk1aX7tS\u002fIKVlv+yo5r\u002fAbj+ApE\u002fKP1opLXNXcOY\u002fvA7jjYmy6D\u002f+C\u002flsgd\u002flP3YXRW\u002fUjwJA1rKoJjD76D\u002fIH0AYYK3nv5z2Qmfn3ve\u002fYOTgPRlJrb\u002fo5DmZ+Kz4P9Cb63N6g+o\u002fp59k7EHI6b875AApRuf4vxCZIy+HSaW\u002fx4yWzMX28j\u002fw6xV6tkT0P6utsQqHtNC\u002ftvsGCKR8078osBIxuzGJP0LWd8aEUNQ\u002fKTk8YVXu8D8PFRox0WzoP5p2GAbAOOo\u002fRQlkRtMi1T9Igo8AjufOP\u002ffD3V+fquU\u002fTvMG7zT58b\u002f8RFQ7Fybzv9pm3t4TP+u\u002faBaRvXpN6b8Kt9kC3J\u002ffvzOQLsqF+PY\u002f"},"type":"scatter","xaxis":"x","yaxis":"y"},{"hoverinfo":"skip","line":{"color":"#2E6FDB","width":2},"mode":"lines","showlegend":false,"visible":false,"x":[1,1,null,2,2,null,3,3,null,4,4,null,5,5,null,6,6,null],"y":[0,0.37433529322733905,null,0,-0.2082984162229698,null,0,-0.23470799911289209,null,0,0.005271519804981496,null,0,0.06112228426012195,null,0,-0.06833304647872153,null],"type":"scatter","xaxis":"x2","yaxis":"y2"},{"hovertemplate":"lag %{x}\u003cbr\u003e%{y:.3f}\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#2E6FDB","size":9},"mode":"markers","showlegend":false,"visible":false,"x":[1,2,3,4,5,6],"y":[0.37433529322733905,-0.2082984162229698,-0.23470799911289209,0.005271519804981496,0.06112228426012195,-0.06833304647872153],"type":"scatter","xaxis":"x2","yaxis":"y2"},{"hoverinfo":"skip","line":{"color":"#F28C28","width":2},"mode":"lines","showlegend":false,"visible":false,"x":[1,1,null,2,2,null,3,3,null,4,4,null,5,5,null,6,6,null],"y":[0,0.37433529322733894,null,0,-0.4052055271202238,null,0,0.036933143117268974,null,0,0.041756369577272,null,0,-0.06960307823582909,null,0,-0.08422316839979044,null],"type":"scatter","xaxis":"x3","yaxis":"y3"},{"hovertemplate":"lag %{x}\u003cbr\u003e%{y:.3f}\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#F28C28","size":9},"mode":"markers","showlegend":false,"visible":false,"x":[1,2,3,4,5,6],"y":[0.37433529322733894,-0.4052055271202238,0.036933143117268974,0.041756369577272,-0.06960307823582909,-0.08422316839979044],"type":"scatter","xaxis":"x3","yaxis":"y3"},{"line":{"color":"#F28C28","dash":"dot","width":2.5},"mode":"lines","name":"Lagged (k=7)","visible":false,"x":{"dtype":"i1","bdata":"BwgJCgsMDQ4PEBESExQVFhcYGRobHB0eHyAhIiMkJSYnKCkqKywtLi8wMTIzNDU2Nzg5Ojs8PT4\u002fQEFC"},"y":{"dtype":"f8","bdata":"AAAAAAAAAAAAAAAAAAAAAGv8BBF8gNM\u002fqU+t7c1t678E3fqi9obCP4jCasaLjfQ\u002ful1mqF+U879k4r3Azl8DwDtagHTYqO6\u002f7OXmN8oQxb+mDad9ZgDGPwGV7gnRaua\u002fIO7I0p0U2j9Tr\u002feVJrjzP9S4KT023eU\u002fVOnF+OWt8j86e1Jy89DuP5MbS58XN+S\u002fQHZxU94l079EJ6f5Ml3uvxWGEVdAh9k\u002fwG6BihVX3j\u002f4bm0NwpGUv56C8Gz4ueq\u002fuu9pLT5H5z\u002f+zsI4OwrhP4ARk1aX7tS\u002fIKVlv+yo5r\u002fAbj+ApE\u002fKP1opLXNXcOY\u002fvA7jjYmy6D\u002f+C\u002flsgd\u002flP3YXRW\u002fUjwJA1rKoJjD76D\u002fIH0AYYK3nv5z2Qmfn3ve\u002fYOTgPRlJrb\u002fo5DmZ+Kz4P9Cb63N6g+o\u002fp59k7EHI6b875AApRuf4vxCZIy+HSaW\u002fx4yWzMX28j\u002fw6xV6tkT0P6utsQqHtNC\u002ftvsGCKR8078osBIxuzGJP0LWd8aEUNQ\u002fKTk8YVXu8D8PFRox0WzoP5p2GAbAOOo\u002fRQlkRtMi1T9Igo8AjufOP\u002ffD3V+fquU\u002fTvMG7zT58b\u002f8RFQ7Fybzv9pm3t4TP+u\u002faBaRvXpN6b8Kt9kC3J\u002ffvzOQLsqF+PY\u002f"},"type":"scatter","xaxis":"x","yaxis":"y"},{"hoverinfo":"skip","line":{"color":"#2E6FDB","width":2},"mode":"lines","showlegend":false,"visible":false,"x":[1,1,null,2,2,null,3,3,null,4,4,null,5,5,null,6,6,null,7,7,null],"y":[0,0.37433529322733905,null,0,-0.2082984162229698,null,0,-0.23470799911289209,null,0,0.005271519804981496,null,0,0.06112228426012195,null,0,-0.06833304647872153,null,0,-0.2044711191249847,null],"type":"scatter","xaxis":"x2","yaxis":"y2"},{"hovertemplate":"lag %{x}\u003cbr\u003e%{y:.3f}\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#2E6FDB","size":9},"mode":"markers","showlegend":false,"visible":false,"x":[1,2,3,4,5,6,7],"y":[0.37433529322733905,-0.2082984162229698,-0.23470799911289209,0.005271519804981496,0.06112228426012195,-0.06833304647872153,-0.2044711191249847],"type":"scatter","xaxis":"x2","yaxis":"y2"},{"hoverinfo":"skip","line":{"color":"#F28C28","width":2},"mode":"lines","showlegend":false,"visible":false,"x":[1,1,null,2,2,null,3,3,null,4,4,null,5,5,null,6,6,null,7,7,null],"y":[0,0.37433529322733894,null,0,-0.4052055271202238,null,0,0.036933143117268974,null,0,0.041756369577272,null,0,-0.06960307823582909,null,0,-0.08422316839979044,null,0,-0.15001023841274133,null],"type":"scatter","xaxis":"x3","yaxis":"y3"},{"hovertemplate":"lag %{x}\u003cbr\u003e%{y:.3f}\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#F28C28","size":9},"mode":"markers","showlegend":false,"visible":false,"x":[1,2,3,4,5,6,7],"y":[0.37433529322733894,-0.4052055271202238,0.036933143117268974,0.041756369577272,-0.06960307823582909,-0.08422316839979044,-0.15001023841274133],"type":"scatter","xaxis":"x3","yaxis":"y3"},{"line":{"color":"#F28C28","dash":"dot","width":2.5},"mode":"lines","name":"Lagged (k=8)","visible":false,"x":{"dtype":"i1","bdata":"CAkKCwwNDg8QERITFBUWFxgZGhscHR4fICEiIyQlJicoKSorLC0uLzAxMjM0NTY3ODk6Ozw9Pj9AQUJD"},"y":{"dtype":"f8","bdata":"AAAAAAAAAAAAAAAAAAAAAGv8BBF8gNM\u002fqU+t7c1t678E3fqi9obCP4jCasaLjfQ\u002ful1mqF+U879k4r3Azl8DwDtagHTYqO6\u002f7OXmN8oQxb+mDad9ZgDGPwGV7gnRaua\u002fIO7I0p0U2j9Tr\u002feVJrjzP9S4KT023eU\u002fVOnF+OWt8j86e1Jy89DuP5MbS58XN+S\u002fQHZxU94l079EJ6f5Ml3uvxWGEVdAh9k\u002fwG6BihVX3j\u002f4bm0NwpGUv56C8Gz4ueq\u002fuu9pLT5H5z\u002f+zsI4OwrhP4ARk1aX7tS\u002fIKVlv+yo5r\u002fAbj+ApE\u002fKP1opLXNXcOY\u002fvA7jjYmy6D\u002f+C\u002flsgd\u002flP3YXRW\u002fUjwJA1rKoJjD76D\u002fIH0AYYK3nv5z2Qmfn3ve\u002fYOTgPRlJrb\u002fo5DmZ+Kz4P9Cb63N6g+o\u002fp59k7EHI6b875AApRuf4vxCZIy+HSaW\u002fx4yWzMX28j\u002fw6xV6tkT0P6utsQqHtNC\u002ftvsGCKR8078osBIxuzGJP0LWd8aEUNQ\u002fKTk8YVXu8D8PFRox0WzoP5p2GAbAOOo\u002fRQlkRtMi1T9Igo8AjufOP\u002ffD3V+fquU\u002fTvMG7zT58b\u002f8RFQ7Fybzv9pm3t4TP+u\u002faBaRvXpN6b8Kt9kC3J\u002ffvzOQLsqF+PY\u002f"},"type":"scatter","xaxis":"x","yaxis":"y"},{"hoverinfo":"skip","line":{"color":"#2E6FDB","width":2},"mode":"lines","showlegend":false,"visible":false,"x":[1,1,null,2,2,null,3,3,null,4,4,null,5,5,null,6,6,null,7,7,null,8,8,null],"y":[0,0.37433529322733905,null,0,-0.2082984162229698,null,0,-0.23470799911289209,null,0,0.005271519804981496,null,0,0.06112228426012195,null,0,-0.06833304647872153,null,0,-0.2044711191249847,null,0,-0.13567264181311034,null],"type":"scatter","xaxis":"x2","yaxis":"y2"},{"hovertemplate":"lag %{x}\u003cbr\u003e%{y:.3f}\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#2E6FDB","size":9},"mode":"markers","showlegend":false,"visible":false,"x":[1,2,3,4,5,6,7,8],"y":[0.37433529322733905,-0.2082984162229698,-0.23470799911289209,0.005271519804981496,0.06112228426012195,-0.06833304647872153,-0.2044711191249847,-0.13567264181311034],"type":"scatter","xaxis":"x2","yaxis":"y2"},{"hoverinfo":"skip","line":{"color":"#F28C28","width":2},"mode":"lines","showlegend":false,"visible":false,"x":[1,1,null,2,2,null,3,3,null,4,4,null,5,5,null,6,6,null,7,7,null,8,8,null],"y":[0,0.37433529322733894,null,0,-0.4052055271202238,null,0,0.036933143117268974,null,0,0.041756369577272,null,0,-0.06960307823582909,null,0,-0.08422316839979044,null,0,-0.15001023841274133,null,0,-0.0290409150799697,null],"type":"scatter","xaxis":"x3","yaxis":"y3"},{"hovertemplate":"lag %{x}\u003cbr\u003e%{y:.3f}\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#F28C28","size":9},"mode":"markers","showlegend":false,"visible":false,"x":[1,2,3,4,5,6,7,8],"y":[0.37433529322733894,-0.4052055271202238,0.036933143117268974,0.041756369577272,-0.06960307823582909,-0.08422316839979044,-0.15001023841274133,-0.0290409150799697],"type":"scatter","xaxis":"x3","yaxis":"y3"},{"line":{"color":"#F28C28","dash":"dot","width":2.5},"mode":"lines","name":"Lagged (k=9)","visible":false,"x":{"dtype":"i1","bdata":"CQoLDA0ODxAREhMUFRYXGBkaGxwdHh8gISIjJCUmJygpKissLS4vMDEyMzQ1Njc4OTo7PD0+P0BBQkNE"},"y":{"dtype":"f8","bdata":"AAAAAAAAAAAAAAAAAAAAAGv8BBF8gNM\u002fqU+t7c1t678E3fqi9obCP4jCasaLjfQ\u002ful1mqF+U879k4r3Azl8DwDtagHTYqO6\u002f7OXmN8oQxb+mDad9ZgDGPwGV7gnRaua\u002fIO7I0p0U2j9Tr\u002feVJrjzP9S4KT023eU\u002fVOnF+OWt8j86e1Jy89DuP5MbS58XN+S\u002fQHZxU94l079EJ6f5Ml3uvxWGEVdAh9k\u002fwG6BihVX3j\u002f4bm0NwpGUv56C8Gz4ueq\u002fuu9pLT5H5z\u002f+zsI4OwrhP4ARk1aX7tS\u002fIKVlv+yo5r\u002fAbj+ApE\u002fKP1opLXNXcOY\u002fvA7jjYmy6D\u002f+C\u002flsgd\u002flP3YXRW\u002fUjwJA1rKoJjD76D\u002fIH0AYYK3nv5z2Qmfn3ve\u002fYOTgPRlJrb\u002fo5DmZ+Kz4P9Cb63N6g+o\u002fp59k7EHI6b875AApRuf4vxCZIy+HSaW\u002fx4yWzMX28j\u002fw6xV6tkT0P6utsQqHtNC\u002ftvsGCKR8078osBIxuzGJP0LWd8aEUNQ\u002fKTk8YVXu8D8PFRox0WzoP5p2GAbAOOo\u002fRQlkRtMi1T9Igo8AjufOP\u002ffD3V+fquU\u002fTvMG7zT58b\u002f8RFQ7Fybzv9pm3t4TP+u\u002faBaRvXpN6b8Kt9kC3J\u002ffvzOQLsqF+PY\u002f"},"type":"scatter","xaxis":"x","yaxis":"y"},{"hoverinfo":"skip","line":{"color":"#2E6FDB","width":2},"mode":"lines","showlegend":false,"visible":false,"x":[1,1,null,2,2,null,3,3,null,4,4,null,5,5,null,6,6,null,7,7,null,8,8,null,9,9,null],"y":[0,0.37433529322733905,null,0,-0.2082984162229698,null,0,-0.23470799911289209,null,0,0.005271519804981496,null,0,0.06112228426012195,null,0,-0.06833304647872153,null,0,-0.2044711191249847,null,0,-0.13567264181311034,null,0,-0.10429657830057662,null],"type":"scatter","xaxis":"x2","yaxis":"y2"},{"hovertemplate":"lag %{x}\u003cbr\u003e%{y:.3f}\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#2E6FDB","size":9},"mode":"markers","showlegend":false,"visible":false,"x":[1,2,3,4,5,6,7,8,9],"y":[0.37433529322733905,-0.2082984162229698,-0.23470799911289209,0.005271519804981496,0.06112228426012195,-0.06833304647872153,-0.2044711191249847,-0.13567264181311034,-0.10429657830057662],"type":"scatter","xaxis":"x2","yaxis":"y2"},{"hoverinfo":"skip","line":{"color":"#F28C28","width":2},"mode":"lines","showlegend":false,"visible":false,"x":[1,1,null,2,2,null,3,3,null,4,4,null,5,5,null,6,6,null,7,7,null,8,8,null,9,9,null],"y":[0,0.37433529322733894,null,0,-0.4052055271202238,null,0,0.036933143117268974,null,0,0.041756369577272,null,0,-0.06960307823582909,null,0,-0.08422316839979044,null,0,-0.15001023841274133,null,0,-0.0290409150799697,null,0,-0.20251797857897996,null],"type":"scatter","xaxis":"x3","yaxis":"y3"},{"hovertemplate":"lag %{x}\u003cbr\u003e%{y:.3f}\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#F28C28","size":9},"mode":"markers","showlegend":false,"visible":false,"x":[1,2,3,4,5,6,7,8,9],"y":[0.37433529322733894,-0.4052055271202238,0.036933143117268974,0.041756369577272,-0.06960307823582909,-0.08422316839979044,-0.15001023841274133,-0.0290409150799697,-0.20251797857897996],"type":"scatter","xaxis":"x3","yaxis":"y3"},{"line":{"color":"#F28C28","dash":"dot","width":2.5},"mode":"lines","name":"Lagged (k=10)","visible":false,"x":{"dtype":"i1","bdata":"CgsMDQ4PEBESExQVFhcYGRobHB0eHyAhIiMkJSYnKCkqKywtLi8wMTIzNDU2Nzg5Ojs8PT4\u002fQEFCQ0RF"},"y":{"dtype":"f8","bdata":"AAAAAAAAAAAAAAAAAAAAAGv8BBF8gNM\u002fqU+t7c1t678E3fqi9obCP4jCasaLjfQ\u002ful1mqF+U879k4r3Azl8DwDtagHTYqO6\u002f7OXmN8oQxb+mDad9ZgDGPwGV7gnRaua\u002fIO7I0p0U2j9Tr\u002feVJrjzP9S4KT023eU\u002fVOnF+OWt8j86e1Jy89DuP5MbS58XN+S\u002fQHZxU94l079EJ6f5Ml3uvxWGEVdAh9k\u002fwG6BihVX3j\u002f4bm0NwpGUv56C8Gz4ueq\u002fuu9pLT5H5z\u002f+zsI4OwrhP4ARk1aX7tS\u002fIKVlv+yo5r\u002fAbj+ApE\u002fKP1opLXNXcOY\u002fvA7jjYmy6D\u002f+C\u002flsgd\u002flP3YXRW\u002fUjwJA1rKoJjD76D\u002fIH0AYYK3nv5z2Qmfn3ve\u002fYOTgPRlJrb\u002fo5DmZ+Kz4P9Cb63N6g+o\u002fp59k7EHI6b875AApRuf4vxCZIy+HSaW\u002fx4yWzMX28j\u002fw6xV6tkT0P6utsQqHtNC\u002ftvsGCKR8078osBIxuzGJP0LWd8aEUNQ\u002fKTk8YVXu8D8PFRox0WzoP5p2GAbAOOo\u002fRQlkRtMi1T9Igo8AjufOP\u002ffD3V+fquU\u002fTvMG7zT58b\u002f8RFQ7Fybzv9pm3t4TP+u\u002faBaRvXpN6b8Kt9kC3J\u002ffvzOQLsqF+PY\u002f"},"type":"scatter","xaxis":"x","yaxis":"y"},{"hoverinfo":"skip","line":{"color":"#2E6FDB","width":2},"mode":"lines","showlegend":false,"visible":false,"x":[1,1,null,2,2,null,3,3,null,4,4,null,5,5,null,6,6,null,7,7,null,8,8,null,9,9,null,10,10,null],"y":[0,0.37433529322733905,null,0,-0.2082984162229698,null,0,-0.23470799911289209,null,0,0.005271519804981496,null,0,0.06112228426012195,null,0,-0.06833304647872153,null,0,-0.2044711191249847,null,0,-0.13567264181311034,null,0,-0.10429657830057662,null,0,0.03631524246168135,null],"type":"scatter","xaxis":"x2","yaxis":"y2"},{"hovertemplate":"lag %{x}\u003cbr\u003e%{y:.3f}\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#2E6FDB","size":9},"mode":"markers","showlegend":false,"visible":false,"x":[1,2,3,4,5,6,7,8,9,10],"y":[0.37433529322733905,-0.2082984162229698,-0.23470799911289209,0.005271519804981496,0.06112228426012195,-0.06833304647872153,-0.2044711191249847,-0.13567264181311034,-0.10429657830057662,0.03631524246168135],"type":"scatter","xaxis":"x2","yaxis":"y2"},{"hoverinfo":"skip","line":{"color":"#F28C28","width":2},"mode":"lines","showlegend":false,"visible":false,"x":[1,1,null,2,2,null,3,3,null,4,4,null,5,5,null,6,6,null,7,7,null,8,8,null,9,9,null,10,10,null],"y":[0,0.37433529322733894,null,0,-0.4052055271202238,null,0,0.036933143117268974,null,0,0.041756369577272,null,0,-0.06960307823582909,null,0,-0.08422316839979044,null,0,-0.15001023841274133,null,0,-0.0290409150799697,null,0,-0.20251797857897996,null,0,0.1147432927138091,null],"type":"scatter","xaxis":"x3","yaxis":"y3"},{"hovertemplate":"lag %{x}\u003cbr\u003e%{y:.3f}\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#F28C28","size":9},"mode":"markers","showlegend":false,"visible":false,"x":[1,2,3,4,5,6,7,8,9,10],"y":[0.37433529322733894,-0.4052055271202238,0.036933143117268974,0.041756369577272,-0.06960307823582909,-0.08422316839979044,-0.15001023841274133,-0.0290409150799697,-0.20251797857897996,0.1147432927138091],"type":"scatter","xaxis":"x3","yaxis":"y3"}],                        {"template":{"data":{"barpolar":[{"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergl"}],"scattermapbox":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermapbox"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"white","showlakes":true,"showland":true,"subunitcolor":"#C8D4E3"},"hoverlabel":{"align":"left"},"hovermode":"closest","mapbox":{"style":"light"},"margin":{"b":0,"l":0,"r":0,"t":30},"paper_bgcolor":"white","plot_bgcolor":"white","polar":{"angularaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""},"bgcolor":"white","radialaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"yaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"zaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"ternary":{"aaxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"baxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"bgcolor":"white","caxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2}}},"xaxis":{"anchor":"y","domain":[0.0,0.5642],"title":{"text":"Time"},"showgrid":false,"zeroline":false,"showline":true,"range":[-1,72],"linecolor":"#CCCCCC"},"yaxis":{"anchor":"x","domain":[0.0,1.0],"showgrid":true,"gridcolor":"#F0F0F0","zeroline":true,"zerolinecolor":"#CCCCCC"},"xaxis2":{"anchor":"y2","domain":[0.6542,1.0],"range":[0.4,10.6],"dtick":1,"showgrid":false,"zeroline":false,"showline":true,"linecolor":"#CCCCCC"},"yaxis2":{"anchor":"x2","domain":[0.5700000000000001,1.0],"range":[-1,1],"dtick":0.5,"showgrid":true,"gridcolor":"#F0F0F0","zeroline":true,"zerolinecolor":"#999999","zerolinewidth":1.5},"xaxis3":{"anchor":"y3","domain":[0.6542,1.0],"range":[0.4,10.6],"dtick":1,"showgrid":false,"zeroline":false,"showline":true,"linecolor":"#CCCCCC","title":{"text":"Lag"}},"yaxis3":{"anchor":"x3","domain":[0.0,0.43],"range":[-1,1],"dtick":0.5,"showgrid":true,"gridcolor":"#F0F0F0","zeroline":true,"zerolinecolor":"#999999","zerolinewidth":1.5},"annotations":[{"font":{"color":"#4A4A4A","size":14},"showarrow":false,"text":"Series and its lag","x":0.2821,"xanchor":"center","xref":"paper","y":1.0,"yanchor":"bottom","yref":"paper"},{"font":{"color":"#4A4A4A","size":14},"showarrow":false,"text":"ACF","x":0.8271,"xanchor":"center","xref":"paper","y":1.0,"yanchor":"bottom","yref":"paper"},{"font":{"color":"#4A4A4A","size":14},"showarrow":false,"text":"PACF","x":0.8271,"xanchor":"center","xref":"paper","y":0.43,"yanchor":"bottom","yref":"paper"}],"font":{"family":"Helvetica, Arial, sans-serif","color":"#4A4A4A"},"legend":{"font":{"size":12},"orientation":"h","x":0.0,"y":1.1,"yanchor":"bottom","bgcolor":"rgba(0,0,0,0)"},"margin":{"l":50,"r":30,"t":100,"b":50},"sliders":[{"active":0,"activebgcolor":"#2E6FDB","bgcolor":"#E5E5E5","bordercolor":"#FFFFFF","currentvalue":{"font":{"color":"#4A4A4A","size":16},"prefix":"Lag = "},"font":{"color":"#4A4A4A","size":12},"len":0.9,"pad":{"t":10},"steps":[{"args":[{"visible":[true,true,true,true,true,true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false]},{"shapes":[{"type":"rect","xref":"x","yref":"paper","x0":1,"x1":59,"y0":0,"y1":1,"fillcolor":"rgba(190, 255, 215, 1)","line_width":0,"layer":"below"}]}],"label":"1","method":"update"},{"args":[{"visible":[true,false,false,false,false,false,true,true,true,true,true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false]},{"shapes":[{"type":"rect","xref":"x","yref":"paper","x0":2,"x1":59,"y0":0,"y1":1,"fillcolor":"rgba(190, 255, 215, 1)","line_width":0,"layer":"below"}]}],"label":"2","method":"update"},{"args":[{"visible":[true,false,false,false,false,false,false,false,false,false,false,true,true,true,true,true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false]},{"shapes":[{"type":"rect","xref":"x","yref":"paper","x0":3,"x1":59,"y0":0,"y1":1,"fillcolor":"rgba(190, 255, 215, 1)","line_width":0,"layer":"below"}]}],"label":"3","method":"update"},{"args":[{"visible":[true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,true,true,true,true,true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false]},{"shapes":[{"type":"rect","xref":"x","yref":"paper","x0":4,"x1":59,"y0":0,"y1":1,"fillcolor":"rgba(190, 255, 215, 1)","line_width":0,"layer":"below"}]}],"label":"4","method":"update"},{"args":[{"visible":[true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,true,true,true,true,true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false]},{"shapes":[{"type":"rect","xref":"x","yref":"paper","x0":5,"x1":59,"y0":0,"y1":1,"fillcolor":"rgba(190, 255, 215, 1)","line_width":0,"layer":"below"}]}],"label":"5","method":"update"},{"args":[{"visible":[true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,true,true,true,true,true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false]},{"shapes":[{"type":"rect","xref":"x","yref":"paper","x0":6,"x1":59,"y0":0,"y1":1,"fillcolor":"rgba(190, 255, 215, 1)","line_width":0,"layer":"below"}]}],"label":"6","method":"update"},{"args":[{"visible":[true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,true,true,true,true,true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false]},{"shapes":[{"type":"rect","xref":"x","yref":"paper","x0":7,"x1":59,"y0":0,"y1":1,"fillcolor":"rgba(190, 255, 215, 1)","line_width":0,"layer":"below"}]}],"label":"7","method":"update"},{"args":[{"visible":[true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,true,true,true,true,true,false,false,false,false,false,false,false,false,false,false]},{"shapes":[{"type":"rect","xref":"x","yref":"paper","x0":8,"x1":59,"y0":0,"y1":1,"fillcolor":"rgba(190, 255, 215, 1)","line_width":0,"layer":"below"}]}],"label":"8","method":"update"},{"args":[{"visible":[true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,true,true,true,true,true,false,false,false,false,false]},{"shapes":[{"type":"rect","xref":"x","yref":"paper","x0":9,"x1":59,"y0":0,"y1":1,"fillcolor":"rgba(190, 255, 215, 1)","line_width":0,"layer":"below"}]}],"label":"9","method":"update"},{"args":[{"visible":[true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,true,true,true,true,true]},{"shapes":[{"type":"rect","xref":"x","yref":"paper","x0":10,"x1":59,"y0":0,"y1":1,"fillcolor":"rgba(190, 255, 215, 1)","line_width":0,"layer":"below"}]}],"label":"10","method":"update"}],"ticklen":0,"x":0.05,"y":-0.06}],"paper_bgcolor":"white","plot_bgcolor":"white","height":400,"width":900},                        {"responsive": true}                    ).then(function(){
+                            
+var gd = document.getElementById('3334be3c-12d4-4611-9274-4eb5632ba12b');
+var x = new MutationObserver(function (mutations, observer) {{
+        var display = window.getComputedStyle(gd).display;
+        if (!display || display === 'none') {{
+            console.log([gd, 'removed!']);
+            Plotly.purge(gd);
+            observer.disconnect();
+        }}
+}});
+
+// Listen for the removal of the full notebook cells
+var notebookContainer = gd.closest('#notebook-container');
+if (notebookContainer) {{
+    x.observe(notebookContainer, {childList: true});
+}}
+
+// Listen for the clearing of the current output cell
+var outputEl = gd.closest('.output');
+if (outputEl) {{
+    x.observe(outputEl, {childList: true});
+}}
+
+                        })                };            </script>        </div>
+</div>
+</div>
+</div>
+</section>
 <section id="visualization-statistical-values-4" class="slide level2">
 <h2>Visualization &amp; Statistical values</h2>
 <h3 id="visualization-correlogramacf-plot">Visualization: Correlogram/ACF plot</h3>
@@ -1014,28 +1137,28 @@ if (outputEl) {{
 <li class="fragment"><strong>Correlogram for ACF</strong> shows the relation between the lag <span class="math inline">\(k\)</span> and the <span class="math inline">\(r_k\)</span>’s.</li>
 </ul>
 <div class="fragment">
-<div id="89ef108c" class="cell" data-execution_count="17">
+<div id="97db8922" class="cell" data-execution_count="19">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href=""></a><span class="im">from</span> statsmodels.graphics.tsaplots <span class="im">import</span> plot_acf</span>
-<span id="cb8-2"><a href=""></a>_, ax <span class="op">=</span> plt.subplots(<span class="dv">2</span>,<span class="dv">1</span>,figsize<span class="op">=</span>(<span class="dv">6</span>, <span class="dv">4</span>))</span>
-<span id="cb8-3"><a href=""></a>plot_acf(df_lag.Temp, lags<span class="op">=</span><span class="dv">60</span>, ax<span class="op">=</span>ax[<span class="dv">0</span>])</span>
-<span id="cb8-4"><a href=""></a>ax[<span class="dv">0</span>].set_title(<span class="st">'Correlogram for Mean Temperature'</span>, fontsize<span class="op">=</span><span class="dv">13</span>)</span>
-<span id="cb8-5"><a href=""></a>ax[<span class="dv">0</span>].set_xlabel(<span class="st">'Lag'</span>)</span>
-<span id="cb8-6"><a href=""></a>ax[<span class="dv">0</span>].set_ylabel(<span class="st">'Autocorrelation'</span>)</span>
-<span id="cb8-7"><a href=""></a></span>
-<span id="cb8-8"><a href=""></a>sns.lineplot(df_climate.iloc[::<span class="dv">12</span>,:].iloc[:<span class="dv">60</span>,:], x<span class="op">=</span><span class="st">"date"</span>, y<span class="op">=</span><span class="st">"meantemp"</span>, ax<span class="op">=</span>ax[<span class="dv">1</span>])</span>
-<span id="cb8-9"><a href=""></a>ax[<span class="dv">1</span>].set_title(<span class="st">"Mean temperature"</span>, fontsize<span class="op">=</span><span class="dv">13</span>)</span>
-<span id="cb8-10"><a href=""></a>ax[<span class="dv">1</span>].set_ylabel(<span class="st">""</span>)</span>
-<span id="cb8-11"><a href=""></a>ax[<span class="dv">1</span>].set_xlabel(<span class="st">""</span>)</span>
-<span id="cb8-12"><a href=""></a>plt.xticks(df_climate.iloc[::<span class="dv">12</span>,:].iloc[:<span class="dv">60</span>,:].date[::<span class="dv">10</span>], rotation<span class="op">=</span><span class="dv">45</span>, size<span class="op">=</span><span class="dv">8</span>)</span>
-<span id="cb8-13"><a href=""></a>plt.tight_layout()</span>
-<span id="cb8-14"><a href=""></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href=""></a><span class="im">from</span> statsmodels.graphics.tsaplots <span class="im">import</span> plot_acf</span>
+<span id="cb9-2"><a href=""></a>_, ax <span class="op">=</span> plt.subplots(<span class="dv">2</span>,<span class="dv">1</span>,figsize<span class="op">=</span>(<span class="dv">6</span>, <span class="dv">4</span>))</span>
+<span id="cb9-3"><a href=""></a>plot_acf(df_lag.Temp, lags<span class="op">=</span><span class="dv">60</span>, ax<span class="op">=</span>ax[<span class="dv">0</span>])</span>
+<span id="cb9-4"><a href=""></a>ax[<span class="dv">0</span>].set_title(<span class="st">'Correlogram for Mean Temperature'</span>, fontsize<span class="op">=</span><span class="dv">13</span>)</span>
+<span id="cb9-5"><a href=""></a>ax[<span class="dv">0</span>].set_xlabel(<span class="st">'Lag'</span>)</span>
+<span id="cb9-6"><a href=""></a>ax[<span class="dv">0</span>].set_ylabel(<span class="st">'Autocorrelation'</span>)</span>
+<span id="cb9-7"><a href=""></a></span>
+<span id="cb9-8"><a href=""></a>sns.lineplot(df_climate.iloc[::<span class="dv">12</span>,:].iloc[:<span class="dv">60</span>,:], x<span class="op">=</span><span class="st">"date"</span>, y<span class="op">=</span><span class="st">"meantemp"</span>, ax<span class="op">=</span>ax[<span class="dv">1</span>])</span>
+<span id="cb9-9"><a href=""></a>ax[<span class="dv">1</span>].set_title(<span class="st">"Mean temperature"</span>, fontsize<span class="op">=</span><span class="dv">13</span>)</span>
+<span id="cb9-10"><a href=""></a>ax[<span class="dv">1</span>].set_ylabel(<span class="st">""</span>)</span>
+<span id="cb9-11"><a href=""></a>ax[<span class="dv">1</span>].set_xlabel(<span class="st">""</span>)</span>
+<span id="cb9-12"><a href=""></a>plt.xticks(df_climate.iloc[::<span class="dv">12</span>,:].iloc[:<span class="dv">60</span>,:].date[::<span class="dv">10</span>], rotation<span class="op">=</span><span class="dv">45</span>, size<span class="op">=</span><span class="dv">8</span>)</span>
+<span id="cb9-13"><a href=""></a>plt.tight_layout()</span>
+<span id="cb9-14"><a href=""></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="Timeseries_Analysis_files/figure-revealjs/cell-18-output-1.png" width="548" height="368"></p>
+<p><img data-src="Timeseries_Analysis_files/figure-revealjs/cell-20-output-1.png" width="548" height="368"></p>
 </figure>
 </div>
 </div>
@@ -1065,28 +1188,28 @@ if (outputEl) {{
 <li class="fragment"><strong>Correlogram for PACF</strong> shows the relation between the lag <span class="math inline">\(k\)</span> and the <span class="math inline">\(\phi_k\)</span>’s.</li>
 </ul>
 <div class="fragment">
-<div id="c96c3366" class="cell" data-execution_count="18">
+<div id="a6cd4641" class="cell" data-execution_count="20">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href=""></a><span class="im">from</span> statsmodels.graphics.tsaplots <span class="im">import</span> plot_pacf</span>
-<span id="cb9-2"><a href=""></a>_, ax <span class="op">=</span> plt.subplots(<span class="dv">2</span>,<span class="dv">1</span>,figsize<span class="op">=</span>(<span class="dv">6</span>, <span class="dv">4</span>))</span>
-<span id="cb9-3"><a href=""></a>plot_pacf(df_lag.Temp, lags<span class="op">=</span><span class="dv">50</span>, ax<span class="op">=</span>ax[<span class="dv">0</span>])</span>
-<span id="cb9-4"><a href=""></a>ax[<span class="dv">0</span>].set_title(<span class="st">'Correlogram for Mean Temperature'</span>, fontsize<span class="op">=</span><span class="dv">13</span>)</span>
-<span id="cb9-5"><a href=""></a>ax[<span class="dv">0</span>].set_xlabel(<span class="st">'Lag'</span>)</span>
-<span id="cb9-6"><a href=""></a>ax[<span class="dv">0</span>].set_ylabel(<span class="st">'Partial Autocorrelation'</span>)</span>
-<span id="cb9-7"><a href=""></a></span>
-<span id="cb9-8"><a href=""></a>sns.lineplot(df_climate.iloc[::<span class="dv">12</span>,:].iloc[:<span class="dv">60</span>,:], x<span class="op">=</span><span class="st">"date"</span>, y<span class="op">=</span><span class="st">"meantemp"</span>, ax<span class="op">=</span>ax[<span class="dv">1</span>])</span>
-<span id="cb9-9"><a href=""></a>ax[<span class="dv">1</span>].set_title(<span class="st">"Mean temperature"</span>, fontsize<span class="op">=</span><span class="dv">13</span>)</span>
-<span id="cb9-10"><a href=""></a>ax[<span class="dv">1</span>].set_ylabel(<span class="st">""</span>)</span>
-<span id="cb9-11"><a href=""></a>ax[<span class="dv">1</span>].set_xlabel(<span class="st">""</span>)</span>
-<span id="cb9-12"><a href=""></a>plt.xticks(df_climate.iloc[::<span class="dv">12</span>,:].iloc[:<span class="dv">60</span>,:].date[::<span class="dv">10</span>], rotation<span class="op">=</span><span class="dv">45</span>, size<span class="op">=</span><span class="dv">8</span>)</span>
-<span id="cb9-13"><a href=""></a>plt.tight_layout()</span>
-<span id="cb9-14"><a href=""></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href=""></a><span class="im">from</span> statsmodels.graphics.tsaplots <span class="im">import</span> plot_pacf</span>
+<span id="cb10-2"><a href=""></a>_, ax <span class="op">=</span> plt.subplots(<span class="dv">2</span>,<span class="dv">1</span>,figsize<span class="op">=</span>(<span class="dv">6</span>, <span class="dv">4</span>))</span>
+<span id="cb10-3"><a href=""></a>plot_pacf(df_lag.Temp, lags<span class="op">=</span><span class="dv">50</span>, ax<span class="op">=</span>ax[<span class="dv">0</span>])</span>
+<span id="cb10-4"><a href=""></a>ax[<span class="dv">0</span>].set_title(<span class="st">'Correlogram for Mean Temperature'</span>, fontsize<span class="op">=</span><span class="dv">13</span>)</span>
+<span id="cb10-5"><a href=""></a>ax[<span class="dv">0</span>].set_xlabel(<span class="st">'Lag'</span>)</span>
+<span id="cb10-6"><a href=""></a>ax[<span class="dv">0</span>].set_ylabel(<span class="st">'Partial Autocorrelation'</span>)</span>
+<span id="cb10-7"><a href=""></a></span>
+<span id="cb10-8"><a href=""></a>sns.lineplot(df_climate.iloc[::<span class="dv">12</span>,:].iloc[:<span class="dv">60</span>,:], x<span class="op">=</span><span class="st">"date"</span>, y<span class="op">=</span><span class="st">"meantemp"</span>, ax<span class="op">=</span>ax[<span class="dv">1</span>])</span>
+<span id="cb10-9"><a href=""></a>ax[<span class="dv">1</span>].set_title(<span class="st">"Mean temperature"</span>, fontsize<span class="op">=</span><span class="dv">13</span>)</span>
+<span id="cb10-10"><a href=""></a>ax[<span class="dv">1</span>].set_ylabel(<span class="st">""</span>)</span>
+<span id="cb10-11"><a href=""></a>ax[<span class="dv">1</span>].set_xlabel(<span class="st">""</span>)</span>
+<span id="cb10-12"><a href=""></a>plt.xticks(df_climate.iloc[::<span class="dv">12</span>,:].iloc[:<span class="dv">60</span>,:].date[::<span class="dv">10</span>], rotation<span class="op">=</span><span class="dv">45</span>, size<span class="op">=</span><span class="dv">8</span>)</span>
+<span id="cb10-13"><a href=""></a>plt.tight_layout()</span>
+<span id="cb10-14"><a href=""></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="Timeseries_Analysis_files/figure-revealjs/cell-19-output-1.png" width="548" height="368"></p>
+<p><img data-src="Timeseries_Analysis_files/figure-revealjs/cell-21-output-1.png" width="548" height="368"></p>
 </figure>
 </div>
 </div>
@@ -1115,11 +1238,11 @@ if (outputEl) {{
 <ul>
 <li>ACF of Humidity:</li>
 </ul>
-<div id="846cb5e5" class="cell" data-execution_count="19">
+<div id="f764648c" class="cell" data-execution_count="21">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="Timeseries_Analysis_files/figure-revealjs/cell-20-output-1.png" width="462" height="463"></p>
+<p><img data-src="Timeseries_Analysis_files/figure-revealjs/cell-22-output-1.png" width="462" height="463"></p>
 </figure>
 </div>
 </div>
@@ -1130,11 +1253,11 @@ if (outputEl) {{
 <ul>
 <li>PACF of Humidity:</li>
 </ul>
-<div id="ae83f188" class="cell" data-execution_count="20">
+<div id="161112cc" class="cell" data-execution_count="22">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="Timeseries_Analysis_files/figure-revealjs/cell-21-output-1.png" width="462" height="463"></p>
+<p><img data-src="Timeseries_Analysis_files/figure-revealjs/cell-23-output-1.png" width="462" height="463"></p>
 </figure>
 </div>
 </div>
@@ -1151,11 +1274,11 @@ if (outputEl) {{
 <ul>
 <li>ACF of Windspeed:</li>
 </ul>
-<div id="8fbc86ed" class="cell" data-execution_count="21">
+<div id="3c3b48de" class="cell" data-execution_count="23">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="Timeseries_Analysis_files/figure-revealjs/cell-22-output-1.png" width="462" height="463"></p>
+<p><img data-src="Timeseries_Analysis_files/figure-revealjs/cell-24-output-1.png" width="462" height="463"></p>
 </figure>
 </div>
 </div>
@@ -1166,11 +1289,11 @@ if (outputEl) {{
 <ul>
 <li>PACF of Windspeed:</li>
 </ul>
-<div id="a6550008" class="cell" data-execution_count="22">
+<div id="7d79fb2b" class="cell" data-execution_count="24">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="Timeseries_Analysis_files/figure-revealjs/cell-23-output-1.png" width="462" height="463"></p>
+<p><img data-src="Timeseries_Analysis_files/figure-revealjs/cell-25-output-1.png" width="462" height="463"></p>
 </figure>
 </div>
 </div>
@@ -1187,8 +1310,8 @@ if (outputEl) {{
 <li>More example: <a href="https://www.kaggle.com/datasets/varpit94/facebook-stock-data" target="_blank"><strong>Meta stock</strong></a></li>
 </ul>
 <div style="font-size: 60%">
-<div id="a2fbb170" class="cell" data-execution_count="23">
-<div class="cell-output cell-output-display" data-execution_count="84">
+<div id="7896bdf1" class="cell" data-execution_count="25">
+<div class="cell-output cell-output-display" data-execution_count="353">
 <div>
 <style scoped="">
     .dataframe tbody tr th:only-of-type {
@@ -1320,11 +1443,11 @@ if (outputEl) {{
 </div>
 </div>
 </div><div class="column" style="width:50%;">
-<div id="ae50e45f" class="cell" data-execution_count="24">
+<div id="3d0d2814" class="cell" data-execution_count="26">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="Timeseries_Analysis_files/figure-revealjs/cell-25-output-1.png" width="460" height="559"></p>
+<p><img data-src="Timeseries_Analysis_files/figure-revealjs/cell-27-output-1.png" width="460" height="559"></p>
 </figure>
 </div>
 </div>
@@ -1360,36 +1483,36 @@ if (outputEl) {{
 <ul>
 <li>(<span class="math inline">\(+\)</span>) Decomposition of <a href="https://www.kaggle.com/datasets/varpit94/facebook-stock-data" target="_blank">Meta stock</a>:</li>
 </ul>
-<div id="6d1e8269" class="cell" data-execution_count="25">
+<div id="234c1cde" class="cell" data-execution_count="27">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href=""></a><span class="im">from</span> statsmodels.tsa.seasonal <span class="im">import</span> seasonal_decompose</span>
-<span id="cb10-2"><a href=""></a>ts <span class="op">=</span> df_fb[[<span class="st">'Close'</span>]].values[::<span class="dv">10</span>]</span>
-<span id="cb10-3"><a href=""></a>decomposition <span class="op">=</span> seasonal_decompose(</span>
-<span id="cb10-4"><a href=""></a>    ts, model<span class="op">=</span><span class="st">'additive'</span>, </span>
-<span id="cb10-5"><a href=""></a>    period<span class="op">=</span><span class="dv">12</span>)</span>
-<span id="cb10-6"><a href=""></a>seasonal, trend, residual <span class="op">=</span> decomposition.seasonal, decomposition.trend, decomposition.resid</span>
-<span id="cb10-7"><a href=""></a></span>
-<span id="cb10-8"><a href=""></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">5</span>, <span class="fl">4.5</span>))</span>
-<span id="cb10-9"><a href=""></a>plt.subplot(<span class="dv">411</span>)</span>
-<span id="cb10-10"><a href=""></a>plt.plot(ts, <span class="st">'r'</span>, label<span class="op">=</span><span class="st">'Original'</span>)</span>
-<span id="cb10-11"><a href=""></a>plt.legend()</span>
-<span id="cb10-12"><a href=""></a>plt.subplot(<span class="dv">412</span>)</span>
-<span id="cb10-13"><a href=""></a>plt.plot(trend, label<span class="op">=</span><span class="st">'Trend'</span>)</span>
-<span id="cb10-14"><a href=""></a>plt.legend()</span>
-<span id="cb10-15"><a href=""></a>plt.subplot(<span class="dv">413</span>)</span>
-<span id="cb10-16"><a href=""></a>plt.plot(seasonal, label<span class="op">=</span><span class="st">'Seasonal'</span>)</span>
-<span id="cb10-17"><a href=""></a>plt.legend()</span>
-<span id="cb10-18"><a href=""></a>plt.subplot(<span class="dv">414</span>)</span>
-<span id="cb10-19"><a href=""></a>plt.plot(residual, label<span class="op">=</span><span class="st">'Residual'</span>)</span>
-<span id="cb10-20"><a href=""></a>plt.legend()</span>
-<span id="cb10-21"><a href=""></a>plt.tight_layout()</span>
-<span id="cb10-22"><a href=""></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href=""></a><span class="im">from</span> statsmodels.tsa.seasonal <span class="im">import</span> seasonal_decompose</span>
+<span id="cb11-2"><a href=""></a>ts <span class="op">=</span> df_fb[[<span class="st">'Close'</span>]].values[::<span class="dv">10</span>]</span>
+<span id="cb11-3"><a href=""></a>decomposition <span class="op">=</span> seasonal_decompose(</span>
+<span id="cb11-4"><a href=""></a>    ts, model<span class="op">=</span><span class="st">'additive'</span>, </span>
+<span id="cb11-5"><a href=""></a>    period<span class="op">=</span><span class="dv">12</span>)</span>
+<span id="cb11-6"><a href=""></a>seasonal, trend, residual <span class="op">=</span> decomposition.seasonal, decomposition.trend, decomposition.resid</span>
+<span id="cb11-7"><a href=""></a></span>
+<span id="cb11-8"><a href=""></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">5</span>, <span class="fl">4.5</span>))</span>
+<span id="cb11-9"><a href=""></a>plt.subplot(<span class="dv">411</span>)</span>
+<span id="cb11-10"><a href=""></a>plt.plot(ts, <span class="st">'r'</span>, label<span class="op">=</span><span class="st">'Original'</span>)</span>
+<span id="cb11-11"><a href=""></a>plt.legend()</span>
+<span id="cb11-12"><a href=""></a>plt.subplot(<span class="dv">412</span>)</span>
+<span id="cb11-13"><a href=""></a>plt.plot(trend, label<span class="op">=</span><span class="st">'Trend'</span>)</span>
+<span id="cb11-14"><a href=""></a>plt.legend()</span>
+<span id="cb11-15"><a href=""></a>plt.subplot(<span class="dv">413</span>)</span>
+<span id="cb11-16"><a href=""></a>plt.plot(seasonal, label<span class="op">=</span><span class="st">'Seasonal'</span>)</span>
+<span id="cb11-17"><a href=""></a>plt.legend()</span>
+<span id="cb11-18"><a href=""></a>plt.subplot(<span class="dv">414</span>)</span>
+<span id="cb11-19"><a href=""></a>plt.plot(residual, label<span class="op">=</span><span class="st">'Residual'</span>)</span>
+<span id="cb11-20"><a href=""></a>plt.legend()</span>
+<span id="cb11-21"><a href=""></a>plt.tight_layout()</span>
+<span id="cb11-22"><a href=""></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="Timeseries_Analysis_files/figure-revealjs/cell-26-output-1.png" class="quarto-figure quarto-figure-center" width="464" height="416"></p>
+<p><img data-src="Timeseries_Analysis_files/figure-revealjs/cell-28-output-1.png" class="quarto-figure quarto-figure-center" width="464" height="416"></p>
 </figure>
 </div>
 </div>
@@ -1421,34 +1544,34 @@ if (outputEl) {{
 <ul>
 <li>(<span class="math inline">\(\times\)</span>) Decomposition of <a href="https://www.kaggle.com/datasets/varpit94/facebook-stock-data" target="_blank">Meta stock</a>:</li>
 </ul>
-<div id="773ce3d3" class="cell" data-execution_count="26">
+<div id="079ede31" class="cell" data-execution_count="28">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href=""></a>decomposition <span class="op">=</span> seasonal_decompose(</span>
-<span id="cb11-2"><a href=""></a>    ts, model<span class="op">=</span><span class="st">'multiplicative'</span>, </span>
-<span id="cb11-3"><a href=""></a>    period<span class="op">=</span><span class="dv">12</span>)</span>
-<span id="cb11-4"><a href=""></a>seasonal, trend, residual <span class="op">=</span> decomposition.seasonal, decomposition.trend, decomposition.resid</span>
-<span id="cb11-5"><a href=""></a></span>
-<span id="cb11-6"><a href=""></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">5</span>, <span class="fl">4.5</span>))</span>
-<span id="cb11-7"><a href=""></a>plt.subplot(<span class="dv">411</span>)</span>
-<span id="cb11-8"><a href=""></a>plt.plot(ts, <span class="st">'r'</span>, label<span class="op">=</span><span class="st">'Original'</span>)</span>
-<span id="cb11-9"><a href=""></a>plt.legend()</span>
-<span id="cb11-10"><a href=""></a>plt.subplot(<span class="dv">412</span>)</span>
-<span id="cb11-11"><a href=""></a>plt.plot(trend, label<span class="op">=</span><span class="st">'Trend'</span>)</span>
-<span id="cb11-12"><a href=""></a>plt.legend()</span>
-<span id="cb11-13"><a href=""></a>plt.subplot(<span class="dv">413</span>)</span>
-<span id="cb11-14"><a href=""></a>plt.plot(seasonal, label<span class="op">=</span><span class="st">'Seasonal'</span>)</span>
-<span id="cb11-15"><a href=""></a>plt.legend()</span>
-<span id="cb11-16"><a href=""></a>plt.subplot(<span class="dv">414</span>)</span>
-<span id="cb11-17"><a href=""></a>plt.plot(residual, label<span class="op">=</span><span class="st">'Residual'</span>)</span>
-<span id="cb11-18"><a href=""></a>plt.legend()</span>
-<span id="cb11-19"><a href=""></a>plt.tight_layout()</span>
-<span id="cb11-20"><a href=""></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href=""></a>decomposition <span class="op">=</span> seasonal_decompose(</span>
+<span id="cb12-2"><a href=""></a>    ts, model<span class="op">=</span><span class="st">'multiplicative'</span>, </span>
+<span id="cb12-3"><a href=""></a>    period<span class="op">=</span><span class="dv">12</span>)</span>
+<span id="cb12-4"><a href=""></a>seasonal, trend, residual <span class="op">=</span> decomposition.seasonal, decomposition.trend, decomposition.resid</span>
+<span id="cb12-5"><a href=""></a></span>
+<span id="cb12-6"><a href=""></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">5</span>, <span class="fl">4.5</span>))</span>
+<span id="cb12-7"><a href=""></a>plt.subplot(<span class="dv">411</span>)</span>
+<span id="cb12-8"><a href=""></a>plt.plot(ts, <span class="st">'r'</span>, label<span class="op">=</span><span class="st">'Original'</span>)</span>
+<span id="cb12-9"><a href=""></a>plt.legend()</span>
+<span id="cb12-10"><a href=""></a>plt.subplot(<span class="dv">412</span>)</span>
+<span id="cb12-11"><a href=""></a>plt.plot(trend, label<span class="op">=</span><span class="st">'Trend'</span>)</span>
+<span id="cb12-12"><a href=""></a>plt.legend()</span>
+<span id="cb12-13"><a href=""></a>plt.subplot(<span class="dv">413</span>)</span>
+<span id="cb12-14"><a href=""></a>plt.plot(seasonal, label<span class="op">=</span><span class="st">'Seasonal'</span>)</span>
+<span id="cb12-15"><a href=""></a>plt.legend()</span>
+<span id="cb12-16"><a href=""></a>plt.subplot(<span class="dv">414</span>)</span>
+<span id="cb12-17"><a href=""></a>plt.plot(residual, label<span class="op">=</span><span class="st">'Residual'</span>)</span>
+<span id="cb12-18"><a href=""></a>plt.legend()</span>
+<span id="cb12-19"><a href=""></a>plt.tight_layout()</span>
+<span id="cb12-20"><a href=""></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="Timeseries_Analysis_files/figure-revealjs/cell-27-output-1.png" class="quarto-figure quarto-figure-center" width="464" height="416"></p>
+<p><img data-src="Timeseries_Analysis_files/figure-revealjs/cell-29-output-1.png" class="quarto-figure quarto-figure-center" width="464" height="416"></p>
 </figure>
 </div>
 </div>
@@ -1467,22 +1590,22 @@ if (outputEl) {{
 <div class="columns">
 <div class="column" style="width:50%;">
 <div style="font-size: 80%">
-<div id="b14027c4" class="cell" data-execution_count="27">
+<div id="5b4f8fbf" class="cell" data-execution_count="29">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="Timeseries_Analysis_files/figure-revealjs/cell-28-output-1.png" width="440" height="458"></p>
+<p><img data-src="Timeseries_Analysis_files/figure-revealjs/cell-30-output-1.png" width="440" height="458"></p>
 </figure>
 </div>
 </div>
 </div>
 </div>
 </div><div class="column" style="width:50%;">
-<div id="e74cbce8" class="cell" data-execution_count="28">
+<div id="50bb6e58" class="cell" data-execution_count="30">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="Timeseries_Analysis_files/figure-revealjs/cell-29-output-1.png" width="440" height="458"></p>
+<p><img data-src="Timeseries_Analysis_files/figure-revealjs/cell-31-output-1.png" width="440" height="458"></p>
 </figure>
 </div>
 </div>
@@ -1496,22 +1619,22 @@ if (outputEl) {{
 <div class="columns">
 <div class="column" style="width:50%;">
 <div style="font-size: 80%">
-<div id="2766d4e4" class="cell" data-execution_count="29">
+<div id="9d5dfc97" class="cell" data-execution_count="31">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="Timeseries_Analysis_files/figure-revealjs/cell-30-output-1.png" width="441" height="458"></p>
+<p><img data-src="Timeseries_Analysis_files/figure-revealjs/cell-32-output-1.png" width="441" height="458"></p>
 </figure>
 </div>
 </div>
 </div>
 </div>
 </div><div class="column" style="width:50%;">
-<div id="d36b5c13" class="cell" data-execution_count="30">
+<div id="8bad96d8" class="cell" data-execution_count="32">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="Timeseries_Analysis_files/figure-revealjs/cell-31-output-1.png" width="441" height="458"></p>
+<p><img data-src="Timeseries_Analysis_files/figure-revealjs/cell-33-output-1.png" width="441" height="458"></p>
 </figure>
 </div>
 </div>
@@ -1525,11 +1648,11 @@ if (outputEl) {{
 <div class="columns">
 <div class="column" style="width:60%;">
 <div style="font-size: 80%">
-<div id="a3e1dba1" class="cell" data-execution_count="31">
+<div id="61c3a9c0" class="cell" data-execution_count="33">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="Timeseries_Analysis_files/figure-revealjs/cell-32-output-1.png" width="560" height="464"></p>
+<p><img data-src="Timeseries_Analysis_files/figure-revealjs/cell-34-output-1.png" width="560" height="464"></p>
 </figure>
 </div>
 </div>
@@ -1553,11 +1676,11 @@ if (outputEl) {{
 <div class="columns">
 <div class="column" style="width:50%;">
 <div style="font-size: 80%">
-<div id="c501ec60" class="cell" data-execution_count="32">
+<div id="47771edf" class="cell" data-execution_count="34">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="Timeseries_Analysis_files/figure-revealjs/cell-33-output-1.png" class="quarto-figure quarto-figure-center" width="464" height="488"></p>
+<p><img data-src="Timeseries_Analysis_files/figure-revealjs/cell-35-output-1.png" class="quarto-figure quarto-figure-center" width="464" height="488"></p>
 </figure>
 </div>
 </div>
